@@ -16,28 +16,12 @@ export function isEmail(s: string) {
   return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(s.trim())
 }
 
-export function splitTitle(t: string) {
-  return t.split("\n").map((s) => s.trim()).filter(Boolean)
-}
-
-export function splitWords(t: string) {
-  return t.split(/\s+/).filter(Boolean)
-}
-
 export function nextIndex(i: number, key: string, n: number) {
   if (key === "ArrowRight" || key === "ArrowDown") return (i + 1) % n
   if (key === "ArrowLeft" || key === "ArrowUp") return (i - 1 + n) % n
   if (key === "Home") return 0
   if (key === "End") return n - 1
   return i
-}
-
-export function stepAt(p: number, n: number) {
-  return clamp(Math.floor(clamp(p, 0, 1) * n), 0, n - 1)
-}
-
-export function stepLocal(p: number, n: number, i: number) {
-  return clamp(p * n - i, 0, 1)
 }
 
 export const useIso = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
@@ -53,22 +37,6 @@ export function useReduced() {
     return () => m.removeEventListener("change", f)
   }, [])
   return r
-}
-
-export function useVisible(ref: React.RefObject<HTMLElement | null>, threshold = 0.2) {
-  const [v, setV] = React.useState(false)
-  React.useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (typeof IntersectionObserver === "undefined") {
-      setV(true)
-      return
-    }
-    const io = new IntersectionObserver(([e]) => setV(e.isIntersecting), { threshold })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [ref, threshold])
-  return v
 }
 
 export const ICONS = {
@@ -223,20 +191,6 @@ export function Pill({
     <button ref={(n) => { ref.current = n }} className={cls} type={type || "button"} onClick={onClick} disabled={disabled} onPointerMove={move} onPointerLeave={leave} data-magnetic="">
       {inner}
     </button>
-  )
-}
-
-export function Words({ text }: { text: string }) {
-  const ws = splitWords(text)
-  return (
-    <>
-      {ws.map((w, k) => (
-        <React.Fragment key={k}>
-          <span data-w="">{w}</span>
-          {k < ws.length - 1 ? " " : ""}
-        </React.Fragment>
-      ))}
-    </>
   )
 }
 

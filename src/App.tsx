@@ -4,15 +4,17 @@ import { Nav } from "./Nav"
 import { Hero } from "./Hero"
 import { Servicos } from "./Servicos"
 import { Processo } from "./Processo"
-import { Clientes, Contato, Empresa, Mensagem, Rafael, Rodape } from "./Secoes"
-import { servicos } from "./dados"
+import { Empresa } from "./Empresa"
+import { Rafael, Pampulha, Usinas } from "./Rafael"
+import { Fosforo } from "./Fosforo"
+import { Clientes, Contato, Mensagem, Rodape } from "./Secoes"
 
 const NAV = [
   { label: "Empresa", href: "#empresa" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Como trabalhamos", href: "#processo" },
-  { label: "Clientes", href: "#clientes" },
   { label: "Rafael Resck", href: "#rafael" },
+  { label: "Pesquisa", href: "#pesquisa" },
+  { label: "Serviços", href: "#servicos" },
+  { label: "Clientes", href: "#clientes" },
   { label: "Contato", href: "#contato" },
 ]
 
@@ -20,16 +22,13 @@ export default function App() {
   const raiz = React.useRef<HTMLDivElement>(null)
   const reduced = useReduced()
   const [mensagem, setMensagem] = React.useState(false)
-  const [servico, setServico] = React.useState("diagnostico")
 
   const ir = React.useCallback((href: string | undefined, e?: React.MouseEvent) => {
     const id = (href || "").slice(1)
     const el = raiz.current?.querySelector<HTMLElement>(`[data-sec="${id}"]`)
     if (!el) return
     e?.preventDefault()
-    if (servicos.some((g) => g.itens.some((i) => i.id === id))) setServico(id)
-    // a seção presa fica dentro do espaçador criado pelo ScrollTrigger
-    const topo = el.getBoundingClientRect().top + scrollY - (id === "processo" || id === "top" ? 0 : el.tagName === "LI" ? 110 : 40)
+    const topo = el.getBoundingClientRect().top + scrollY - (["empresa", "clientes", "contato"].includes(id) ? 10 : 0)
     window.scrollTo({ top: topo, behavior: reduced ? "auto" : "smooth" })
   }, [reduced])
 
@@ -51,10 +50,8 @@ export default function App() {
           .fromTo(q("[data-logo]"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.8, ease: "expo.inOut", clearProps: "clipPath" }, 0)
 
         q(".cnl-vista").forEach((v) => {
-          const pc = v.closest(".cnl-canvas-pin") || undefined
-          const grande = v.matches(".cnl-cta-vista, .rafael-janela")
-          gsap.fromTo(v, { clipPath: grande ? "inset(10% 8% 10% 8% round 36px)" : "inset(7% 5% 7% 5% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 18px)", ease: "none", scrollTrigger: { trigger: v, start: "top 96%", end: "top 40%", scrub: 0.5, pinnedContainer: pc } })
-          if (!v.matches(".rafael-janela")) gsap.fromTo(v.querySelector("[data-vista-media]"), { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: v, start: "top bottom", end: "bottom top", scrub: true, pinnedContainer: pc } })
+          gsap.fromTo(v, { clipPath: "inset(10% 8% 10% 8% round 36px)" }, { clipPath: "inset(0% 0% 0% 0% round 18px)", ease: "none", scrollTrigger: { trigger: v, start: "top 96%", end: "top 40%", scrub: 0.5 } })
+          gsap.fromTo(v.querySelector("[data-vista-media]"), { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: v, start: "top bottom", end: "bottom top", scrub: true } })
         })
         q("[data-scrub]").forEach((h) => gsap.fromTo(h.querySelectorAll("[data-word]"), { opacity: 0.16 }, { opacity: 1, stagger: 0.12, ease: "none", scrollTrigger: { trigger: h, start: "top 82%", end: "bottom 55%", scrub: true } }))
         const itens = q("[data-reveal]")
@@ -71,8 +68,13 @@ export default function App() {
     return () => { cancelAnimationFrame(raf); removeEventListener("load", refresh); ctx.revert() }
   }, [])
 
-  // abrir um serviço muda a altura da página, então os gatilhos abaixo são recalculados
-  React.useEffect(() => { const t = setTimeout(() => ScrollTrigger.refresh(), 700); return () => clearTimeout(t) }, [servico])
+  // as seções que andam de lado e a lista de clientes mudam a altura da página
+  React.useEffect(() => {
+    let t = 0, h = 0
+    const ro = new ResizeObserver(([e]) => { const n = Math.round(e.contentRect.height); if (n === h) return; h = n; clearTimeout(t); t = window.setTimeout(() => ScrollTrigger.refresh(), 250) })
+    ro.observe(raiz.current!)
+    return () => { ro.disconnect(); clearTimeout(t) }
+  }, [])
 
   return (
     <div ref={raiz} className="cnl-root" data-scheme="light">
@@ -81,10 +83,13 @@ export default function App() {
       <main id="conteudo">
         <Hero ir={ir} falar={() => setMensagem(true)} />
         <Empresa />
-        <Servicos aberto={servico} abrir={setServico} />
+        <Rafael />
+        <Pampulha />
+        <Usinas />
+        <Servicos />
+        <Fosforo />
         <Processo />
         <Clientes />
-        <Rafael />
         <Contato escrever={() => setMensagem(true)} />
       </main>
       <Rodape nav={NAV} ir={ir} />

@@ -1,46 +1,13 @@
 import * as React from "react"
-import { gsap, asset, Icon, Pill, nextIndex, useIso, useReduced, isEmail } from "./base"
+import { gsap, asset, Icon, useIso, useReduced, isEmail } from "./base"
 import { Janela } from "./Janela"
-import { Mapa } from "./Processo"
 import { clientes, setores, servicos, zap, EMAIL } from "./dados"
 import type { Item } from "./Nav"
 
 type Ir = (href: string | undefined, e?: React.MouseEvent) => void
 
-const NUMEROS = [
-  { v: 17, antes: "+", rotulo: "anos de experiência" },
-  { v: clientes.length, rotulo: "clientes em cinco setores" },
-  { v: 12, rotulo: "serviços, da coleta ao laudo" },
-  { v: 22183, rotulo: "pontos medidos no mapa da Lagoa da Pampulha" },
-]
-
-export function Empresa() {
-  const box = React.useRef<HTMLDivElement>(null)
-  const reduced = useReduced()
-  useIso(() => {
-    if (reduced) return
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-num]").forEach((el, k) => {
-        const o = { v: 0 }
-        const n = NUMEROS[k]
-        gsap.to(o, { v: n.v, duration: 2, delay: k * 0.12, ease: "power3.out", scrollTrigger: { trigger: box.current, start: "top 85%", once: true }, onUpdate: () => { el.textContent = (n.antes || "") + Math.round(o.v).toLocaleString("pt-BR") } })
-      })
-    }, box)
-    return () => ctx.revert()
-  }, [reduced])
-  const palavras = "Consultoria em recursos hídricos, com ampla experiência em estudos e diagnósticos de limnologia e qualidade das águas para os setores elétrico, de mineração e sucroenergético.".split(" ")
-  return (
-    <section className="empresa" data-sec="empresa">
-      <h2 className="cnl-h2 manifesto" data-scrub="">{palavras.map((w, k) => <React.Fragment key={k}><span data-word="">{w}</span> </React.Fragment>)}</h2>
-      <p className="cnl-sec-text" data-reveal="">Equipe capacitada para amostragem e elaboração de laudos hidrobiológicos, monitoramento e manejo de espécies aquáticas invasoras e modelagens matemáticas de rios e reservatórios. O foco são projetos de monitoramento, controle e recuperação de ecossistemas aquáticos.</p>
-      <div className="cnl-stat-grid" ref={box}>
-        {NUMEROS.map((n) => <div key={n.rotulo} className="cnl-stat"><b data-num="">{(n.antes || "") + n.v.toLocaleString("pt-BR")}</b><span>{n.rotulo}</span></div>)}
-      </div>
-    </section>
-  )
-}
-
 export function Clientes() {
+  const [aberto, setAberto] = React.useState(false)
   const [f, setF] = React.useState("todos")
   const grade = React.useRef<HTMLUListElement>(null)
   const reduced = useReduced()
@@ -57,73 +24,30 @@ export function Clientes() {
       else gsap.fromTo(el, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" })
     }
   }, [f])
-  const setor = setores.find((s) => s.id === f)!
   return (
     <section className="clientes" data-sec="clientes">
-      <header className="cabeca">
-        <h2 className="cnl-h2" data-reveal="">43 clientes em cinco setores</h2>
-        <p className="cnl-sec-text" data-reveal="" aria-live="polite">{setor.texto}</p>
-      </header>
-      <div className="filtros" role="group" aria-label="Filtrar clientes por setor">
-        {setores.map((s) => <button key={s.id} className="cnl-chip" aria-pressed={s.id === f} onClick={() => trocar(s.id)}>{s.nome} <small>{s.n}</small></button>)}
-      </div>
-      <ul className="quadro" ref={grade}>
-        {clientes.filter((c) => f === "todos" || c.setor === f).map((c) => <li key={c.src} data-k={c.src}><img src={asset(c.src)} alt={c.nome} loading="lazy" /></li>)}
-      </ul>
-    </section>
-  )
-}
-
-const CV = "http://rymaambiental.com.br/wp-content/uploads/2019/07/Curriculo-Rafael-Resck-1.pdf"
-const ARTIGO = "https://periodicos.ufmg.br/index.php/geografias/article/view/13230"
-
-const ABAS = [
-  { nome: "Formação", corpo: () => (
-    <ul className="fatos">
-      <li><b>Graduação na UFMG</b>Ciências Biológicas</li>
-      <li><b>Mestrado na UFMG, 2007</b>Ecologia, Conservação e Manejo da Vida Silvestre, com ênfase em ecologia aquática</li>
-      <li><b>Unesco/IHE, Delft, Holanda</b>Manejo Integrado de Recursos Hídricos</li>
-      <li><b>Consultor desde 2007</b>Diagnóstico, monitoramento, gerenciamento e recuperação de ecossistemas aquáticos</li>
-    </ul>
-  ) },
-  { nome: "Pesquisa", corpo: () => (
-    <>
-      <Mapa curvas />
-      <p className="nota">No mestrado, refez o mapa do fundo da Lagoa da Pampulha, em Belo Horizonte. O estudo saiu na Revista Geografias, da UFMG, em 2007. <a href={ARTIGO} target="_blank" rel="noopener">Ler o artigo</a></p>
-    </>
-  ) },
-  { nome: "Usinas", corpo: () => (
-    <>
-      <div className="usinas">
-        <ul><li><b>Hidrelétricas</b></li>{["Retiro Baixo", "Ferreira Gomes", "Santa Clara", "Jauru", "Itaocara I"].map((u) => <li key={u}>{u}</li>)}</ul>
-        <ul><li><b>PCHs</b></li>{["Indaiá Grande", "Paracambi", "Senhora do Porto", "Serra das Agulhas"].map((u) => <li key={u}>{u}</li>)}</ul>
-      </div>
-      <p className="nota">Para a UHE Jupiá, em São Paulo, elaborou os programas de macrófitas aquáticas e de mexilhão-dourado.</p>
-    </>
-  ) },
-]
-
-export function Rafael() {
-  const [i, setI] = React.useState(0)
-  const Corpo = ABAS[i].corpo
-  return (
-    <section className="rafael" data-sec="rafael">
-      <Janela className="rafael-janela" foto={<img className="cnl-img" data-ok="true" src={asset("rafael-resck.webp")} alt="" />}>
-        <div className="rafael-in">
-          <h2>Rafael Resck</h2>
-          <p>Sócio-diretor e responsável técnico da Ryma. Biólogo e mestre em Ecologia pela UFMG.</p>
-          <div className="cnl-app perfil">
-            <div className="cnl-seg" role="tablist" aria-label="Sobre Rafael Resck" style={{ "--cnl-i": i } as React.CSSProperties}>
-              {ABAS.map((a, k) => (
-                <button key={a.nome} role="tab" id={"rr-" + k} aria-controls="rr" aria-selected={k === i} tabIndex={k === i ? 0 : -1} onClick={() => setI(k)}
-                  onKeyDown={(e) => { const j = nextIndex(i, e.key, 3); if (j !== i) { e.preventDefault(); setI(j); (e.currentTarget.parentElement!.children[j] as HTMLElement).focus() } }}>{a.nome}</button>
-              ))}
+      <h2 className="cnl-h2" data-reveal="">{clientes.length} clientes em cinco setores</h2>
+      <div className="correnteza" aria-hidden={aberto}>
+        {[0, 1, 2].map((k) => {
+          const linha = clientes.filter((_, n) => n % 3 === k)
+          return (
+            <div className="corrente" key={k} style={{ "--n": linha.length } as React.CSSProperties}>
+              {[0, 1].map((c) => <ul key={c} aria-hidden={c === 1}>{linha.map((x) => <li key={x.src}><img src={asset(x.src)} alt={c ? "" : x.nome} loading="lazy" /></li>)}</ul>)}
             </div>
-            <div id="rr" role="tabpanel" aria-labelledby={"rr-" + i} key={i} className="perfil-corpo"><Corpo /></div>
+          )
+        })}
+      </div>
+      <button className="cnl-pill is-lg ver-todos" aria-expanded={aberto} onClick={() => setAberto((a) => !a)}>{aberto ? "Fechar a lista" : "Ver a lista por setor"}</button>
+      {aberto ? (
+        <>
+          <div className="filtros" role="group" aria-label="Filtrar clientes por setor">
+            {setores.map((s) => <button key={s.id} className="cnl-chip" aria-pressed={s.id === f} onClick={() => trocar(s.id)}>{s.nome} <small>{s.n}</small></button>)}
           </div>
-          <a className="cv" href={CV} target="_blank" rel="noopener">Currículo completo</a>
-        </div>
-      </Janela>
+          <ul className="quadro" ref={grade}>
+            {clientes.filter((c) => f === "todos" || c.setor === f).map((c) => <li key={c.src} data-k={c.src}><img src={asset(c.src)} alt={c.nome} loading="lazy" /></li>)}
+          </ul>
+        </>
+      ) : null}
     </section>
   )
 }
@@ -133,8 +57,7 @@ export function Contato({ escrever }: { escrever: () => void }) {
     <section className="cnl-cta" data-sec="contato">
       <Janela className="cnl-cta-vista" videos={["entardecer"]}>
         <div className="cnl-cta-in">
-          <h2 className="cnl-h2" data-reveal="">Precisa conhecer melhor<br />um rio, lago ou reservatório?</h2>
-          <p className="cnl-sec-text" data-reveal="">Conte o que está acontecendo. Respondemos com o caminho mais indicado para o seu caso.</p>
+          <h2 className="cnl-h2" data-reveal="">O que a sua água<br />está escondendo?</h2>
           <div className="acoes" data-reveal="">
             <a className="cnl-pill is-lg is-light" href={zap("Olá, gostaria de falar com a Ryma sobre um projeto.")} target="_blank" rel="noopener">Chamar no WhatsApp</a>
             <button className="cnl-pill is-lg vidro-btn" onClick={escrever}>Escrever uma mensagem</button>
@@ -157,11 +80,11 @@ export function Rodape({ nav, ir }: { nav: Item[]; ir: Ir }) {
       <div className="cnl-foot-top">
         <div className="cnl-foot-brand"><img src={asset("logo-ryma.png")} alt="Ryma Recursos Hídricos" width="589" height="165" /><p>Limnologia e qualidade das águas para os setores elétrico, de mineração e sucroenergético.</p></div>
         <div className="cnl-foot-col"><h3>Site</h3><ul>{nav.map((l) => <li key={l.label}><a href={l.href} onClick={(e) => ir(l.href, e)}>{l.label}</a></li>)}</ul></div>
-        <div className="cnl-foot-col"><h3>Serviços</h3><ul>{servicos.map((g) => <li key={g.id}><a href={"#" + g.itens[0].id} onClick={(e) => ir("#" + g.itens[0].id, e)}>{g.nome}</a></li>)}</ul></div>
+        <div className="cnl-foot-col"><h3>Serviços</h3><ul>{servicos.map((g) => <li key={g.id}><a href="#servicos" onClick={(e) => ir("#servicos", e)}>{g.nome}</a></li>)}</ul></div>
         <div className="cnl-foot-col"><h3>Contato</h3><ul><li><a href={zap()} target="_blank" rel="noopener">(31) 99295-0355</a></li><li><a href="tel:+553135820353">(31) 3582-0353</a></li><li><a href={"mailto:" + EMAIL}>{EMAIL}</a></li><li>Nova Lima, MG</li></ul></div>
       </div>
       <div className="cnl-foot-word" aria-hidden="true"><span data-foot-word="">Ryma</span></div>
-      <div className="cnl-foot-bottom"><span>© {new Date().getFullYear()} Ryma Recursos Hídricos</span><span>Mapa da Pampulha: Resck, Bezerra Neto e Pinto-Coelho, 2007, CC BY 4.0</span></div>
+      <div className="cnl-foot-bottom"><span>© {new Date().getFullYear()} Ryma Recursos Hídricos</span><span>Mapa da Pampulha: Resck, Bezerra Neto e Pinto-Coelho, 2007, CC BY 4.0. Algas, mexilhões e plantas: imagens em 3D.</span></div>
     </footer>
   )
 }
