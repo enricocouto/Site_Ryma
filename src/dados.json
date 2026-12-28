@@ -1,0 +1,405 @@
+{
+ "clientes": [
+  {
+   "setor": "mineracao",
+   "src": "clientes/vale.webp",
+   "nome": "Vale"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/cemig.webp",
+   "nome": "Cemig"
+  },
+  {
+   "setor": "publico",
+   "src": "clientes/fundacao-renova.webp",
+   "nome": "Fundação Renova"
+  },
+  {
+   "setor": "publico",
+   "src": "clientes/prefeitura-bh.webp",
+   "nome": "Prefeitura de Belo Horizonte"
+  },
+  {
+   "setor": "publico",
+   "src": "clientes/governo-de-minas.webp",
+   "nome": "Governo de Minas"
+  },
+  {
+   "setor": "cana",
+   "src": "clientes/biosev.webp",
+   "nome": "Biosev"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/queiroz-galvao.webp",
+   "nome": "Queiroz Galvão Energia"
+  },
+  {
+   "setor": "publico",
+   "src": "clientes/biodiversitas.webp",
+   "nome": "Biodiversitas"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/afluente.webp",
+   "nome": "Afluente, Grupo Neoenergia"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/goias-sul.webp",
+   "nome": "Goiás Sul, Grupo Neoenergia"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/labfert.webp",
+   "nome": "Labfert Análises"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/neoenergia.webp",
+   "nome": "Neoenergia"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/light.webp",
+   "nome": "Light"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/omega.webp",
+   "nome": "Omega Energia"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/contourglobal.webp",
+   "nome": "ContourGlobal"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/golder.webp",
+   "nome": "Golder Associates"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/srk.webp",
+   "nome": "SRK Consulting"
+  },
+  {
+   "setor": "mineracao",
+   "src": "clientes/jaguar.webp",
+   "nome": "Jaguar Mining"
+  },
+  {
+   "setor": "mineracao",
+   "src": "clientes/j-mendes.webp",
+   "nome": "J. Mendes"
+  },
+  {
+   "setor": "mineracao",
+   "src": "clientes/ferro.webp",
+   "nome": "Ferro+"
+  },
+  {
+   "setor": "mineracao",
+   "src": "clientes/jmn.webp",
+   "nome": "JMN"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/guanhaes.webp",
+   "nome": "Guanhães Energia"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/uhe-baguari.webp",
+   "nome": "Consórcio UHE Baguari"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/pch-paracambi.webp",
+   "nome": "PCH Paracambi, Lightger"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/rbe.webp",
+   "nome": "Retiro Baixo Energética"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/minas-pch.webp",
+   "nome": "MinasPCH"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/cesc.webp",
+   "nome": "Companhia Energética Santa Clara"
+  },
+  {
+   "setor": "energia",
+   "src": "clientes/dme.webp",
+   "nome": "DME Poços de Caldas"
+  },
+  {
+   "setor": "cana",
+   "src": "clientes/delta.webp",
+   "nome": "Delta Sucroenergia"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/orteng.webp",
+   "nome": "Orteng"
+  },
+  {
+   "setor": "publico",
+   "src": "clientes/fundep.webp",
+   "nome": "Fundep"
+  },
+  {
+   "setor": "publico",
+   "src": "clientes/fco.webp",
+   "nome": "Fundação Christiano Ottoni"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/tech.webp",
+   "nome": "Tech Engenharia de Processos"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/contrata.webp",
+   "nome": "Contrata Consultoria e Tratamento de Águas"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/lume.webp",
+   "nome": "Lume Estratégia Ambiental"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/mlt.webp",
+   "nome": "MLT Engenharia de Projetos Ambientais"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/dimensao.webp",
+   "nome": "Dimensão Planejamento e Gestão Ambiental"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/detzel.webp",
+   "nome": "Detzel Consulting"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/cerne.webp",
+   "nome": "Cerne Ambiental"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/bioetica.webp",
+   "nome": "Bioética Ambiental"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/biocev.webp",
+   "nome": "Biocev"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/amplo.webp",
+   "nome": "Amplo"
+  },
+  {
+   "setor": "consultoria",
+   "src": "clientes/ichthyology.webp",
+   "nome": "Ichthyology Consultoria Ambiental"
+  }
+ ],
+ "setores": [
+  {
+   "id": "todos",
+   "nome": "Todos",
+   "n": 43,
+   "texto": "Empresas e instituições de cinco setores já contrataram a Ryma."
+  },
+  {
+   "id": "energia",
+   "nome": "Energia",
+   "n": 15,
+   "texto": "Usinas, pequenas centrais e distribuidoras precisam acompanhar a água dos reservatórios, controlar plantas e mexilhão-dourado e cumprir as condicionantes da licença."
+  },
+  {
+   "id": "mineracao",
+   "nome": "Mineração",
+   "n": 5,
+   "texto": "Minas precisam conhecer os rios e córregos próximos antes da obra e acompanhar os efeitos da operação sobre eles."
+  },
+  {
+   "id": "cana",
+   "nome": "Sucroenergético",
+   "n": 2,
+   "texto": "Usinas de cana dependem de rios e reservatórios próximos e precisam acompanhar a qualidade da água na região."
+  },
+  {
+   "id": "publico",
+   "nome": "Poder público e fundações",
+   "n": 6,
+   "texto": "Prefeituras, governos e fundações buscam diagnósticos para recuperar rios e lagoas e orientar decisões."
+  },
+  {
+   "id": "consultoria",
+   "nome": "Engenharia e consultoria",
+   "n": 15,
+   "texto": "Outras consultorias contratam a Ryma para a parte de limnologia e hidrobiologia de seus estudos."
+  }
+ ],
+ "servicos": [
+  {
+   "id": "agua",
+   "nome": "Qualidade da água",
+   "itens": [
+    {
+     "id": "diagnostico",
+     "nome": "Diagnóstico e monitoramento limnológico",
+     "texto": "Limnologia é o estudo das águas continentais: rios, lagos e reservatórios. Medimos as condições físicas, químicas e biológicas da água e mostramos como elas mudam entre a seca e a chuva, da superfície ao fundo.",
+     "quando": "No licenciamento, na operação de usinas e minas, ou quando a água mudou de cor, cheiro ou comportamento.",
+     "recebe": "Relatório por campanha, com os resultados comparados à norma e à série histórica."
+    },
+    {
+     "id": "efluentes",
+     "nome": "Monitoramento de efluentes",
+     "texto": "Análise do que é lançado no corpo d’água e do efeito que isso causa acima e abaixo do ponto de lançamento.",
+     "quando": "Quando há lançamento em rio, lago ou reservatório e o órgão ambiental pede acompanhamento.",
+     "recebe": "Comparação entre os pontos e indicação do que está dentro ou fora do limite."
+    }
+   ]
+  },
+  {
+   "id": "vida",
+   "nome": "Vida aquática",
+   "itens": [
+    {
+     "id": "laudos",
+     "nome": "Laudos das comunidades hidrobiológicas",
+     "texto": "Coleta em campo, identificação dos organismos e interpretação do conjunto. A água pode parecer limpa numa análise química e ainda assim ter perdido boa parte da vida; os organismos mostram isso.",
+     "quando": "Em estudos de impacto, programas de monitoramento e avaliação de recuperação.",
+     "recebe": "Laudo com lista de espécies, densidades, índices e interpretação técnica."
+    },
+    {
+     "id": "fitoplancton",
+     "nome": "Fitoplâncton e cianobactérias",
+     "texto": "Identificação das algas microscópicas e contagem da densidade de cianobactérias, que podem produzir toxinas.",
+     "quando": "Em mananciais de abastecimento, reservatórios com floração e áreas de lazer ou pesca.",
+     "recebe": "Contagem em células por mililitro e comparação com os limites da norma."
+    },
+    {
+     "id": "zooplancton",
+     "nome": "Zooplâncton",
+     "texto": "Composição e abundância dos microcrustáceos, rotíferos e outros animais em suspensão, base da alimentação de muitos peixes.",
+     "quando": "Em conjunto com o estudo das algas, para entender o equilíbrio do reservatório.",
+     "recebe": "Lista de espécies, densidade e leitura da relação com as algas e os peixes."
+    },
+    {
+     "id": "bentos",
+     "nome": "Macroinvertebrados bentônicos e malacofauna",
+     "texto": "Levantamento dos organismos do fundo, como larvas de insetos, vermes e moluscos. Como quase não se deslocam, eles registram o que aconteceu naquele trecho.",
+     "quando": "Para comparar trechos de um rio, antes e depois de uma obra ou de um lançamento.",
+     "recebe": "Lista de organismos, índices de qualidade e registro de moluscos de interesse."
+    }
+   ]
+  },
+  {
+   "id": "invasoras",
+   "nome": "Invasoras e plantas",
+   "itens": [
+    {
+     "id": "mexilhao",
+     "nome": "Controle do mexilhão-dourado",
+     "texto": "Monitoramento do molusco invasor, que forma colônias em grades, tubulações e trocadores de calor, e capacitação das equipes para conter o avanço.",
+     "quando": "Em usinas e captações de bacias onde o molusco já apareceu ou pode chegar.",
+     "recebe": "Mapa de presença, plano de monitoramento e treinamento da equipe local."
+    },
+    {
+     "id": "macrofitas",
+     "nome": "Manejo das macrófitas aquáticas",
+     "texto": "Acompanhamento das áreas ocupadas por plantas como o aguapé e definição de quando e como manejá-las.",
+     "quando": "Quando as plantas cobrem a superfície, dificultam a navegação ou chegam às tomadas d’água.",
+     "recebe": "Mapa das áreas ocupadas, espécies presentes e recomendação de manejo."
+    }
+   ]
+  },
+  {
+   "id": "reservatorios",
+   "nome": "Rios e reservatórios",
+   "itens": [
+    {
+     "id": "modelagens",
+     "nome": "Modelagens matemáticas",
+     "texto": "Simulações do comportamento de rios e reservatórios, para comparar cenários antes de decidir.",
+     "quando": "No planejamento de um novo reservatório ou de uma mudança na operação.",
+     "recebe": "Cenários comparados e a previsão de efeito sobre a qualidade da água."
+    },
+    {
+     "id": "batimetria",
+     "nome": "Levantamentos batimétricos",
+     "texto": "Um barco com ecobatímetro e GPS mede as profundidades. Com os pontos, desenhamos o relevo do fundo e calculamos área e volume.",
+     "quando": "Para medir assoreamento, planejar dragagem ou atualizar a curva de volume.",
+     "recebe": "Mapa das profundidades, volume por camada e comparação com levantamentos anteriores."
+    },
+    {
+     "id": "pacuera",
+     "nome": "PACUERA",
+     "texto": "Plano Ambiental de Conservação e Uso do Entorno do Reservatório Artificial. Define como as margens podem ser ocupadas, usadas e protegidas.",
+     "quando": "No licenciamento de reservatórios para geração de energia ou abastecimento público.",
+     "recebe": "Diagnóstico do entorno, zoneamento e o plano para apresentar ao órgão ambiental."
+    }
+   ]
+  },
+  {
+   "id": "capacitacao",
+   "nome": "Capacitação",
+   "itens": [
+    {
+     "id": "treinamento",
+     "nome": "Treinamento em amostragem e laudos",
+     "texto": "Formação de equipes para coletar corretamente e para ler e interpretar laudos limnológicos.",
+     "quando": "Quando a coleta é feita pela equipe da própria empresa ou quando os laudos chegam e ninguém sabe o que fazer com eles.",
+     "recebe": "Treinamento técnico voltado à realidade do local."
+    }
+   ]
+  }
+ ],
+ "seres": [
+  {
+   "id": "fito",
+   "nome": "Fitoplâncton",
+   "texto": "Algas microscópicas que vivem em suspensão e fazem fotossíntese. Respondem rápido ao excesso de nutrientes, por isso estão entre os primeiros sinais de que a água está mudando."
+  },
+  {
+   "id": "ciano",
+   "nome": "Cianobactérias",
+   "texto": "Algumas espécies produzem toxinas. Em alta densidade, podem comprometer o abastecimento, a pesca e o lazer. A contagem de células mostra quando é hora de agir."
+  },
+  {
+   "id": "zoo",
+   "nome": "Zooplâncton",
+   "texto": "Animais minúsculos que comem algas e alimentam os peixes. As espécies presentes, e quantas são, ajudam a entender o equilíbrio do reservatório."
+  },
+  {
+   "id": "macro",
+   "nome": "Macroinvertebrados bentônicos",
+   "texto": "Larvas de insetos, vermes e moluscos que vivem no fundo. Como quase não se deslocam, guardam o histórico do que aconteceu naquele trecho do rio."
+  },
+  {
+   "id": "planta",
+   "nome": "Macrófitas aquáticas",
+   "texto": "Plantas que se veem a olho nu, como o aguapé. Em excesso, cobrem a superfície, reduzem o oxigênio da água e podem chegar às tomadas d’água das usinas."
+  },
+  {
+   "id": "mexilhao",
+   "nome": "Mexilhão-dourado",
+   "texto": "Molusco invasor vindo da Ásia. Forma colônias em grades e tubulações e pega carona em barcos e equipamentos de um rio para outro."
+  }
+ ]
+}
