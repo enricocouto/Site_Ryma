@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Serviços | Ryma Recursos Hídricos</title>
+  <meta name="description" content="Monitoramento limnológico, laudos hidrobiológicos, batimetria, PACUERA, controle de mexilhão-dourado e outros serviços da Ryma.">
+  <meta name="theme-color" content="#04222c">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <!-- topo -->
+  <main id="conteudo">
+    <section class="capa">
+      <div><h1>Serviços</h1><p>Do primeiro diagnóstico ao plano de manejo, para quem precisa conhecer, licenciar ou recuperar um corpo d’água.</p></div>
+      <img src="/microscopios.webp" alt="Fileira de microscópios em uma bancada" width="1500" height="1000">
+    </section>
+
+    <div class="catalogo">
+      <nav class="indice" aria-label="Grupos de serviços"><a href="#grupo-agua">Qualidade da água</a><a href="#grupo-vida">Vida aquática</a><a href="#grupo-invasoras">Invasoras e plantas</a><a href="#grupo-reservatorios">Rios e reservatórios</a><a href="#grupo-capacitacao">Capacitação</a></nav>
+      <div class="lista">
+        <section class="grupo" id="grupo-agua">
+          <h2>Qualidade da água</h2>
+          <article id="diagnostico">
+            <h3>Diagnóstico e monitoramento limnológico</h3>
+            <p>Limnologia é o estudo das águas continentais: rios, lagos e reservatórios. Medimos as condições físicas, químicas e biológicas da água e mostramos como elas mudam entre a seca e a chuva, da superfície ao fundo.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>No licenciamento, na operação de usinas e minas, ou quando a água mudou de cor, cheiro ou comportamento.</dd></div><div><dt>O que você recebe</dt><dd>Relatório por campanha, com os resultados comparados à norma e à série histórica.</dd></div></dl>
+          </article>
+          <article id="efluentes">
+            <h3>Monitoramento de efluentes</h3>
+            <p>Análise do que é lançado no corpo d’água e do efeito que isso causa acima e abaixo do ponto de lançamento.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>Quando há lançamento em rio, lago ou reservatório e o órgão ambiental pede acompanhamento.</dd></div><div><dt>O que você recebe</dt><dd>Comparação entre os pontos e indicação do que está dentro ou fora do limite.</dd></div></dl>
+          </article>
+        </section>
+        <section class="grupo" id="grupo-vida">
+          <h2>Vida aquática</h2>
+          <article id="laudos">
+            <h3>Laudos das comunidades hidrobiológicas</h3>
+            <p>Coleta em campo, identificação dos organismos e interpretação do conjunto. A água pode parecer limpa numa análise química e ainda assim ter perdido boa parte da vida; os organismos mostram isso.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>Em estudos de impacto, programas de monitoramento e avaliação de recuperação.</dd></div><div><dt>O que você recebe</dt><dd>Laudo com lista de espécies, densidades, índices e interpretação técnica.</dd></div></dl>
+          </article>
+          <article id="fitoplancton">
+            <h3>Fitoplâncton e cianobactérias</h3>
+            <p>Identificação das algas microscópicas e contagem da densidade de cianobactérias, que podem produzir toxinas.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>Em mananciais de abastecimento, reservatórios com floração e áreas de lazer ou pesca.</dd></div><div><dt>O que você recebe</dt><dd>Contagem em células por mililitro e comparação com os limites da norma.</dd></div></dl>
+          </article>
+          <article id="zooplancton">
+            <h3>Zooplâncton</h3>
+            <p>Composição e abundância dos microcrustáceos, rotíferos e outros animais em suspensão, base da alimentação de muitos peixes.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>Em conjunto com o estudo das algas, para entender o equilíbrio do reservatório.</dd></div><div><dt>O que você recebe</dt><dd>Lista de espécies, densidade e leitura da relação com as algas e os peixes.</dd></div></dl>
+          </article>
+          <article id="bentos">
+            <h3>Macroinvertebrados bentônicos e malacofauna</h3>
+            <p>Levantamento dos organismos do fundo, como larvas de insetos, vermes e moluscos. Como quase não se deslocam, eles registram o que aconteceu naquele trecho.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>Para comparar trechos de um rio, antes e depois de uma obra ou de um lançamento.</dd></div><div><dt>O que você recebe</dt><dd>Lista de organismos, índices de qualidade e registro de moluscos de interesse.</dd></div></dl>
+          </article>
+          <aside class="organismos">
+            <h3>Quem são esses organismos</h3>
+            <div role="tablist" aria-label="Organismos"><button role="tab" type="button" id="aba-fito" aria-controls="painel-fito" aria-selected="true">Fitoplâncton</button><button role="tab" type="button" id="aba-ciano" aria-controls="painel-ciano" aria-selected="false" tabindex=-1>Cianobactérias</button><button role="tab" type="button" id="aba-zoo" aria-controls="painel-zoo" aria-selected="false" tabindex=-1>Zooplâncton</button><button role="tab" type="button" id="aba-macro" aria-controls="painel-macro" aria-selected="false" tabindex=-1>Macroinvertebrados bentônicos</button><button role="tab" type="button" id="aba-planta" aria-controls="painel-planta" aria-selected="false" tabindex=-1>Macrófitas aquáticas</button><button role="tab" type="button" id="aba-mexilhao" aria-controls="painel-mexilhao" aria-selected="false" tabindex=-1>Mexilhão-dourado</button></div>
+            <div role="tabpanel" id="painel-fito" aria-labelledby="aba-fito"><div class="figura" data-ser="fito"></div><p>Algas microscópicas que vivem em suspensão e fazem fotossíntese. Respondem rápido ao excesso de nutrientes, por isso estão entre os primeiros sinais de que a água está mudando.</p></div>
+            <div role="tabpanel" id="painel-ciano" aria-labelledby="aba-ciano" hidden><div class="figura" data-ser="ciano"></div><p>Algumas espécies produzem toxinas. Em alta densidade, podem comprometer o abastecimento, a pesca e o lazer. A contagem de células mostra quando é hora de agir.</p></div>
+            <div role="tabpanel" id="painel-zoo" aria-labelledby="aba-zoo" hidden><div class="figura" data-ser="zoo"></div><p>Animais minúsculos que comem algas e alimentam os peixes. As espécies presentes, e quantas são, ajudam a entender o equilíbrio do reservatório.</p></div>
+            <div role="tabpanel" id="painel-macro" aria-labelledby="aba-macro" hidden><div class="figura" data-ser="macro"></div><p>Larvas de insetos, vermes e moluscos que vivem no fundo. Como quase não se deslocam, guardam o histórico do que aconteceu naquele trecho do rio.</p></div>
+            <div role="tabpanel" id="painel-planta" aria-labelledby="aba-planta" hidden><div class="figura" data-ser="planta"></div><p>Plantas que se veem a olho nu, como o aguapé. Em excesso, cobrem a superfície, reduzem o oxigênio da água e podem chegar às tomadas d’água das usinas.</p></div>
+            <div role="tabpanel" id="painel-mexilhao" aria-labelledby="aba-mexilhao" hidden><div class="figura" data-ser="mexilhao"></div><p>Molusco invasor vindo da Ásia. Forma colônias em grades e tubulações e pega carona em barcos e equipamentos de um rio para outro.</p></div>
+          </aside>        </section>
+        <section class="grupo" id="grupo-invasoras">
+          <h2>Invasoras e plantas</h2>
+          <article id="mexilhao">
+            <h3>Controle do mexilhão-dourado</h3>
+            <p>Monitoramento do molusco invasor, que forma colônias em grades, tubulações e trocadores de calor, e capacitação das equipes para conter o avanço.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>Em usinas e captações de bacias onde o molusco já apareceu ou pode chegar.</dd></div><div><dt>O que você recebe</dt><dd>Mapa de presença, plano de monitoramento e treinamento da equipe local.</dd></div></dl>
+          </article>
+          <article id="macrofitas">
+            <h3>Manejo das macrófitas aquáticas</h3>
+            <p>Acompanhamento das áreas ocupadas por plantas como o aguapé e definição de quando e como manejá-las.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>Quando as plantas cobrem a superfície, dificultam a navegação ou chegam às tomadas d’água.</dd></div><div><dt>O que você recebe</dt><dd>Mapa das áreas ocupadas, espécies presentes e recomendação de manejo.</dd></div></dl>
+          </article>
+        </section>
+        <section class="grupo" id="grupo-reservatorios">
+          <h2>Rios e reservatórios</h2>
+          <article id="modelagens">
+            <h3>Modelagens matemáticas</h3>
+            <p>Simulações do comportamento de rios e reservatórios, para comparar cenários antes de decidir.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>No planejamento de um novo reservatório ou de uma mudança na operação.</dd></div><div><dt>O que você recebe</dt><dd>Cenários comparados e a previsão de efeito sobre a qualidade da água.</dd></div></dl>
+          </article>
+          <article id="batimetria">
+            <h3>Levantamentos batimétricos</h3>
+            <p>Um barco com ecobatímetro e GPS mede as profundidades. Com os pontos, desenhamos o relevo do fundo e calculamos área e volume.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>Para medir assoreamento, planejar dragagem ou atualizar a curva de volume.</dd></div><div><dt>O que você recebe</dt><dd>Mapa das profundidades, volume por camada e comparação com levantamentos anteriores.</dd></div></dl>
+          </article>
+          <article id="pacuera">
+            <h3>PACUERA</h3>
+            <p>Plano Ambiental de Conservação e Uso do Entorno do Reservatório Artificial. Define como as margens podem ser ocupadas, usadas e protegidas.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>No licenciamento de reservatórios para geração de energia ou abastecimento público.</dd></div><div><dt>O que você recebe</dt><dd>Diagnóstico do entorno, zoneamento e o plano para apresentar ao órgão ambiental.</dd></div></dl>
+          </article>
+        </section>
+        <section class="grupo" id="grupo-capacitacao">
+          <h2>Capacitação</h2>
+          <article id="treinamento">
+            <h3>Treinamento em amostragem e laudos</h3>
+            <p>Formação de equipes para coletar corretamente e para ler e interpretar laudos limnológicos.</p>
+            <dl><div><dt>Quando é preciso</dt><dd>Quando a coleta é feita pela equipe da própria empresa ou quando os laudos chegam e ninguém sabe o que fazer com eles.</dd></div><div><dt>O que você recebe</dt><dd>Treinamento técnico voltado à realidade do local.</dd></div></dl>
+          </article>
+        </section>
+      </div>
+    </div>
+
+    <section class="chame">
+      <h2>Precisa conhecer melhor um rio, lago ou reservatório?</h2>
+      <a class="botao grande" href="/contato.html">Conte o que você precisa</a>
+    </section>
+  </main>
+  <!-- rodape -->
+</body>
+</html>

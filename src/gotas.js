@@ -15,15 +15,12 @@ void main(){
 
 const FRAG = `
 precision highp float;
-uniform sampler2D uScene; uniform vec2 uView; uniform vec2 uLight[3];
+uniform sampler2D uScene; uniform vec2 uView;
 varying vec4 vA; varying vec3 vB; varying float vSpan;
 void main(){
   vec2 q = (gl_PointCoord * 2. - 1.) * vSpan;
   vec2 at = vA.xy + q * vA.z;
-  float light = 0.;
-  for (int i = 0; i < 3; i++) light = max(light, step(uLight[i].x, at.y) * step(at.y, uLight[i].y));
   if (vB.y > .5){ // bolha
-    if (light > .5) discard;
     float d = length(q);
     float ring = smoothstep(1., .93, d) * smoothstep(.62, 1., d);
     float glint = smoothstep(.30, .0, length(q - vec2(-.38, -.42)));
@@ -49,11 +46,6 @@ void main(){
   float spec = smoothstep(.26, .06, length((q - vec2(-.34, -.46)) * vec2(1., 1.5)));
   float al = mix(.26, .94, smoothstep(.30, .95, d));
 
-  // sobre as seções claras a gota é quase transparente
-  vec3 cl = mix(vec3(.92, .98, .98), vec3(.12, .32, .37), smoothstep(.55, 1., d) * (1. - .55 * smoothstep(-.2, .9, q.y)));
-  float all = mix(.10, .50, smoothstep(.45, 1., d));
-  c = mix(c, cl, light); al = mix(al, all, light);
-
   c = mix(c, vec3(1.), spec); al = max(al, spec * .95);
   al *= body * vB.z;
   // sombra fina logo abaixo
@@ -78,7 +70,7 @@ export function createDrops(canvas, scene) {
   gl.linkProgram(prog)
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null
   gl.useProgram(prog)
-  const U = Object.fromEntries(['uView', 'uDpr', 'uLight'].map((n) => [n, gl.getUniformLocation(prog, n)]))
+  const U = Object.fromEntries(['uView', 'uDpr'].map((n) => [n, gl.getUniformLocation(prog, n)]))
   const data = new Float32Array(MAX * 7)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW)
@@ -125,7 +117,7 @@ export function createDrops(canvas, scene) {
       drops = []
       gl.clear(gl.COLOR_BUFFER_BIT)
     },
-    step(dt, scrolled, drizzle, lights) {
+    step(dt, scrolled, drizzle) {
       // rolar a página é o que faz pingar
       budget = Math.min(budget + Math.abs(scrolled) / 70 + drizzle * dt, 9)
       while (budget >= 1) { budget--; fall() }
@@ -183,7 +175,6 @@ export function createDrops(canvas, scene) {
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, data.subarray(0, i))
       gl.uniform2f(U.uView, W, H)
       gl.uniform1f(U.uDpr, dpr)
-      gl.uniform2fv(U.uLight, lights)
       gl.drawArrays(gl.POINTS, 0, drops.length)
     },
   }
