@@ -48,7 +48,7 @@ export default function App() {
           .from(q(".cnl-nav"), { y: -24, autoAlpha: 0, duration: 1, clearProps: "transform,opacity,visibility" })
           .from(q("[data-line]"), { yPercent: 115, rotate: 2.5, duration: 1.3, stagger: 0.1 }, 0.1)
           .from(q(".cnl-hero [data-intro]"), { y: 18, autoAlpha: 0, duration: 1.1, stagger: 0.08 }, 0.3)
-          .from(q("[data-hero-stage]"), { y: 90, autoAlpha: 0, duration: 1.4, clearProps: "all" }, 0.35)
+          .fromTo(q("[data-logo]"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.8, ease: "expo.inOut", clearProps: "clipPath" }, 0)
 
         // a janela da barragem abre até ocupar a tela
         const hv = r.querySelector<HTMLElement>(".cnl-hero-vista")!

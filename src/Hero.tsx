@@ -1,8 +1,11 @@
 import * as React from "react"
-import { gsap, ScrollTrigger, Icon, Pill, Words, useIso, useReduced, useVisible, clamp, asset } from "./base"
+import { gsap, ScrollTrigger, Icon, Words, useIso, useReduced, useVisible, clamp, asset } from "./base"
 import { Video } from "./Janela"
 import { cenas, clientes } from "./dados"
 import { createDrops } from "./gotas.js"
+import { ScrollToPlugin } from "gsap/ScrollToPlugin"
+
+gsap.registerPlugin(ScrollToPlugin)
 
 type Ir = (href: string | undefined, e?: React.MouseEvent) => void
 
@@ -165,6 +168,27 @@ function useMergulho(palco: React.RefObject<HTMLDivElement>, agua: React.RefObje
   }, [reduced])
 }
 
+function Carrossel({ ir }: { ir: Ir }) {
+  const [parado, setParado] = React.useState(false)
+  const principais = clientes.slice(0, 11)
+  return (
+    <div className="carrossel" data-parado={parado}>
+      <h2>Quem a Ryma atende</h2>
+      <div className="carrossel-janela">
+        <div className="carrossel-trilho">
+          {[0, 1].map((k) => (
+            <ul key={k} aria-hidden={k === 1}>
+              {principais.map((c) => <li key={c.src}><img src={asset(c.src)} alt={k ? "" : c.nome} /></li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
+      <a href="#clientes" onClick={(e) => ir("#clientes", e)}>Ver os {clientes.length}</a>
+      <button aria-label={parado ? "Continuar o carrossel" : "Parar o carrossel"} onClick={() => setParado(!parado)}><Icon name={parado ? "play" : "pause"} size={16} /></button>
+    </div>
+  )
+}
+
 export function Hero({ ir, falar }: { ir: Ir; falar: () => void }) {
   const palco = React.useRef<HTMLDivElement>(null)
   const agua = React.useRef<HTMLDivElement>(null)
@@ -172,27 +196,36 @@ export function Hero({ ir, falar }: { ir: Ir; falar: () => void }) {
   const cima = React.useRef<HTMLVideoElement>(null)
   const baixo = React.useRef<HTMLVideoElement>(null)
   useMergulho(palco, agua, vidro, cima, baixo)
-  const top = clientes.slice(0, 11)
+  const reduced = useReduced()
+  // o botão leva a pessoa para dentro da água; qualquer toque dela interrompe a descida
+  const mergulhar = () => {
+    const p = palco.current!
+    const caixa = p.parentElement!.classList.contains("pin-spacer") ? p.parentElement! : p
+    const y = caixa.getBoundingClientRect().top + scrollY + innerHeight * (reduced ? 1 : 1.8)
+    if (reduced) window.scrollTo(0, y)
+    else gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 5, ease: "power1.inOut" })
+  }
   return (
     <section className="cnl-hero" data-sec="top">
-      <div className="cnl-hero-copy">
-        <h1 className="cnl-title" aria-label="Consultoria em Recursos Hídricos">
-          {["Consultoria em", "Recursos Hídricos"].map((l) => (
-            <span key={l} className="cnl-line" aria-hidden="true"><span className="cnl-line-in" data-line="">{l}</span></span>
-          ))}
-        </h1>
-        <p className="cnl-sub" data-intro="">Limnologia e qualidade das águas para os setores elétrico, de mineração e sucroenergético.</p>
-        <div className="cnl-hero-cta" data-intro="">
-          <Pill label="Falar com a Ryma" size="lg" onClick={falar} />
+      <div className="abertura">
+        <Video nome="superficie" celular="superficie-celular" />
+        <div className="abertura-in">
+          <img className="abertura-logo" data-logo="" src={asset("logo-ryma-branca.svg")} alt="Ryma Recursos Hídricos" width="589" height="165" />
+          <div className="abertura-texto">
+            <h1 aria-label="O que esta água esconde?">
+              {["O que esta água", "esconde?"].map((l) => (
+                <span key={l} className="cnl-line" aria-hidden="true"><span className="cnl-line-in" data-line="">{l}</span></span>
+              ))}
+            </h1>
+            <p data-intro="">A Ryma descobre. Somos uma consultoria que estuda rios, lagos e reservatórios para dizer como a água está, o que vive nela e o que fazer para recuperá-la.</p>
+            <div className="abertura-acoes" data-intro="">
+              <button className="cnl-pill is-lg is-light" onClick={mergulhar}>Ver o que há embaixo</button>
+              <button className="cnl-pill is-lg vidro-btn" onClick={falar}>Falar com a Ryma</button>
+            </div>
+          </div>
         </div>
       </div>
-      <div className="principais" data-intro="">
-        <h2>Quem a Ryma atende</h2>
-        <ul>
-          {top.map((c) => <li key={c.src}><img src={asset(c.src)} alt={c.nome} /></li>)}
-          <li><a href="#clientes" onClick={(e) => ir("#clientes", e)}>+{clientes.length - top.length}<span> clientes</span></a></li>
-        </ul>
-      </div>
+      <Carrossel ir={ir} />
       <div className="cnl-hero-stage" data-hero-stage="">
         <div ref={palco} className="palco">
           <div className="cnl-vista cnl-hero-vista">

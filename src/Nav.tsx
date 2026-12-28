@@ -17,6 +17,7 @@ export function Nav({
   reduced: boolean
 }) {
   const [scrolled, setScrolled] = React.useState(false)
+  const [topo, setTopo] = React.useState(true)
   const [hidden, setHidden] = React.useState(false)
   const [open, setOpen] = React.useState(false)
   const links = React.useRef(null as HTMLDivElement | null)
@@ -26,6 +27,7 @@ export function Nav({
     const on = () => {
       const y = window.scrollY
       setScrolled(y > 8)
+      setTopo(y < window.innerHeight * 0.72)
       if (y > 640 && y - last > 6) setHidden(true)
       else if (last - y > 6 || y < 640) setHidden(false)
       last = y
@@ -59,7 +61,7 @@ export function Nav({
   }
 
   return (
-    <header className={"cnl-nav" + (scrolled ? " is-scrolled" : "") + (hidden && !open ? " is-hidden" : "")}>
+    <header className={"cnl-nav" + (topo && !open ? " is-topo" : scrolled ? " is-scrolled" : "") + (hidden && !open ? " is-hidden" : "")}>
       <a className="cnl-brand" href="#top" onClick={(e) => onNav("#top", e)} aria-label={"Ryma Recursos Hídricos, início"}>
         <img src={asset("logo-ryma.png")} alt="" width="589" height="165" />
       </a>
