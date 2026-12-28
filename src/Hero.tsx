@@ -1,7 +1,8 @@
 import * as React from "react"
-import { gsap, ScrollTrigger, Icon, Words, useIso, useReduced, useVisible, clamp, asset } from "./base"
+import { gsap, ScrollTrigger, Words, useIso, useReduced, useVisible, clamp, asset } from "./base"
 import { Video } from "./Janela"
-import { cenas, clientes } from "./dados"
+import { cenas, clientes, empresas } from "./dados"
+import CurvedLensCarousel from "./components/ui/3d-curved-carousel"
 import { createDrops } from "./gotas.js"
 import { ScrollToPlugin } from "gsap/ScrollToPlugin"
 
@@ -168,27 +169,6 @@ function useMergulho(palco: React.RefObject<HTMLDivElement>, agua: React.RefObje
   }, [reduced])
 }
 
-function Carrossel({ ir }: { ir: Ir }) {
-  const [parado, setParado] = React.useState(false)
-  const principais = clientes.slice(0, 11)
-  return (
-    <div className="carrossel" data-parado={parado}>
-      <h2>Quem a Ryma atende</h2>
-      <div className="carrossel-janela">
-        <div className="carrossel-trilho">
-          {[0, 1].map((k) => (
-            <ul key={k} aria-hidden={k === 1}>
-              {principais.map((c) => <li key={c.src}><img src={asset(c.src)} alt={k ? "" : c.nome} /></li>)}
-            </ul>
-          ))}
-        </div>
-      </div>
-      <a href="#clientes" onClick={(e) => ir("#clientes", e)}>Ver os {clientes.length}</a>
-      <button aria-label={parado ? "Continuar o carrossel" : "Parar o carrossel"} onClick={() => setParado(!parado)}><Icon name={parado ? "play" : "pause"} size={16} /></button>
-    </div>
-  )
-}
-
 export function Hero({ ir, falar }: { ir: Ir; falar: () => void }) {
   const palco = React.useRef<HTMLDivElement>(null)
   const agua = React.useRef<HTMLDivElement>(null)
@@ -225,7 +205,14 @@ export function Hero({ ir, falar }: { ir: Ir; falar: () => void }) {
           </div>
         </div>
       </div>
-      <Carrossel ir={ir} />
+      <CurvedLensCarousel
+        slides={empresas}
+        label="Quem a Ryma atende"
+        aside={<a href="#clientes" onClick={(e) => ir("#clientes", e)}>Ver os {clientes.length} clientes</a>}
+        className="empresas"
+        height="clamp(720px, 84svh, 800px)"
+        bend={0.38}
+      />
       <div className="cnl-hero-stage" data-hero-stage="">
         <div ref={palco} className="palco">
           <div className="cnl-vista cnl-hero-vista">

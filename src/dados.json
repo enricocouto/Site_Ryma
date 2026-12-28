@@ -2,57 +2,57 @@
  "clientes": [
   {
    "setor": "mineracao",
-   "src": "clientes/vale.webp",
+   "src": "clientes/vale.svg",
    "nome": "Vale"
   },
   {
    "setor": "energia",
-   "src": "clientes/cemig.webp",
+   "src": "clientes/cemig.svg",
    "nome": "Cemig"
   },
   {
    "setor": "publico",
-   "src": "clientes/fundacao-renova.webp",
+   "src": "clientes/fundacao-renova.svg",
    "nome": "Fundação Renova"
   },
   {
    "setor": "publico",
-   "src": "clientes/prefeitura-bh.webp",
+   "src": "clientes/prefeitura-bh.svg",
    "nome": "Prefeitura de Belo Horizonte"
   },
   {
    "setor": "publico",
-   "src": "clientes/governo-de-minas.webp",
+   "src": "clientes/governo-de-minas.svg",
    "nome": "Governo de Minas"
   },
   {
    "setor": "cana",
-   "src": "clientes/biosev.webp",
+   "src": "clientes/biosev.svg",
    "nome": "Biosev"
   },
   {
    "setor": "energia",
-   "src": "clientes/queiroz-galvao.webp",
+   "src": "clientes/queiroz-galvao.svg",
    "nome": "Queiroz Galvão Energia"
   },
   {
    "setor": "publico",
-   "src": "clientes/biodiversitas.webp",
+   "src": "clientes/biodiversitas.svg",
    "nome": "Biodiversitas"
   },
   {
    "setor": "energia",
-   "src": "clientes/afluente.webp",
+   "src": "clientes/afluente.svg",
    "nome": "Afluente, Grupo Neoenergia"
   },
   {
    "setor": "energia",
-   "src": "clientes/goias-sul.webp",
+   "src": "clientes/goias-sul.svg",
    "nome": "Goiás Sul, Grupo Neoenergia"
   },
   {
    "setor": "consultoria",
-   "src": "clientes/labfert.webp",
+   "src": "clientes/labfert.svg",
    "nome": "Labfert Análises"
   },
   {
