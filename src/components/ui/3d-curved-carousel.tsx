@@ -235,10 +235,18 @@ export default function CurvedLensCarousel({
   const [tocando, setTocando] = React.useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   const [espera, setEspera] = React.useState(false)
   const [visivel, setVisivel] = React.useState(false)
-  const mover = (d: number) => { setTocando(false); api.current.go(d) }
+  // depois que a pessoa mexe, espera um pouco e volta a passar; só o botão para de vez
+  const volta = React.useRef(0)
+  const mexeu = React.useCallback(() => {
+    setEspera(true)
+    clearTimeout(volta.current)
+    volta.current = window.setTimeout(() => setEspera(false), 5000)
+  }, [])
+  React.useEffect(() => () => clearTimeout(volta.current), [])
+  const mover = (d: number) => { mexeu(); api.current.go(d) }
   React.useEffect(() => {
     if (!tocando || espera || !visivel) return
-    const t = setInterval(() => { if (!document.hidden) api.current.go(1) }, 4200)
+    const t = setInterval(() => { if (!document.hidden) api.current.go(1) }, 3800)
     return () => clearInterval(t)
   }, [tocando, espera, visivel])
   const onChangeRef = React.useRef(onChange)
@@ -403,7 +411,7 @@ export default function CurvedLensCarousel({
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return
       dragging = true
-      setTocando(false)
+      mexeu()
       dragX = lastX = e.clientX
       lastT = e.timeStamp
       dragPos = pos
@@ -426,6 +434,7 @@ export default function CurvedLensCarousel({
     const onUp = () => {
       if (!dragging) return
       dragging = false
+      mexeu()
       target = restFor(pos, flick)
       vel = flick
       kick()
@@ -487,8 +496,6 @@ export default function CurvedLensCarousel({
       className={"clc-root" + (className ? " " + className : "")}
       style={vars}
       tabIndex={0}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setEspera(true)}
-      onPointerLeave={() => setEspera(false)}
       role="region"
       aria-roledescription="carrossel"
       aria-label={typeof label === "string" ? label : "Carrossel"}
@@ -502,7 +509,7 @@ export default function CurvedLensCarousel({
         <h2>{label}</h2>
         {aside}
       </div>
-      <Copy key={index} slide={slide} shown={shown} live={!tocando} />
+      <Copy key={index} slide={slide} shown={shown} live={!tocando || espera} />
       <div className="clc-ctl">
         <span className="clc-count">
           {pad2(index + 1)} <i>/ {pad2(n)}</i>
