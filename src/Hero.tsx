@@ -1,7 +1,7 @@
 import * as React from "react"
-import { gsap, ScrollTrigger, Words, useIso, useReduced, useVisible, clamp, asset } from "./base"
+import { gsap, ScrollTrigger, useIso, useReduced, clamp, asset } from "./base"
 import { Video } from "./Janela"
-import { cenas, clientes, empresas } from "./dados"
+import { clientes, empresas } from "./dados"
 import CurvedLensCarousel from "./components/ui/3d-curved-carousel"
 import { createDrops } from "./gotas.js"
 import { ScrollToPlugin } from "gsap/ScrollToPlugin"
@@ -9,85 +9,6 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin"
 gsap.registerPlugin(ScrollToPlugin)
 
 type Ir = (href: string | undefined, e?: React.MouseEvent) => void
-
-function Conversa({ ir }: { ir: Ir }) {
-  const [i, setI] = React.useState(0)
-  const [hover, setHover] = React.useState(false)
-  const reduced = useReduced()
-  const wrap = React.useRef<HTMLDivElement>(null)
-  const alerta = React.useRef<HTMLDivElement>(null)
-  const nos = React.useRef<HTMLDivElement>(null)
-  const pontos = React.useRef<HTMLDivElement>(null)
-  const corpo = React.useRef<HTMLDivElement>(null)
-  const voz = React.useRef<HTMLDivElement>(null)
-  const tl = React.useRef<gsap.core.Timeline | null>(null)
-  const visible = useVisible(wrap, 0.15)
-  const parado = React.useRef(false)
-  parado.current = hover
-  const c = cenas[i]
-
-  useIso(() => {
-    const [w, a, n, t, b, v] = [wrap, alerta, nos, pontos, corpo, voz].map((r) => r.current!)
-    const ctx = gsap.context(() => {
-      if (reduced) {
-        w.style.setProperty("--cnl-cp", "1")
-        return
-      }
-      const [nw, nh] = [n.offsetWidth, n.offsetHeight]
-      const x = gsap.timeline({ onUpdate: () => w.style.setProperty("--cnl-cp", String(x.progress())), onComplete: () => setI((k) => (k + 1) % cenas.length) })
-      x.set([a, n, v, b], { autoAlpha: 0 }).set(t, { autoAlpha: 1 })
-      x.fromTo(a, { y: 26, scale: 0.92, filter: "blur(10px)" }, { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.85, ease: "expo.out" }, 0.25)
-      x.fromTo(v, { y: 16, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 1.1)
-      x.fromTo(n, { width: 64, height: 40, y: 18, scale: 0.86 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 1.9)
-      x.to(t, { autoAlpha: 0, duration: 0.2 }, 3.1)
-      x.to(n, { width: nw, height: nh, duration: 0.85, ease: "expo.inOut" }, 3.05)
-      x.set(b, { autoAlpha: 1 }, 3.45)
-      x.fromTo(b.querySelectorAll("[data-w],[data-link]"), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.024, ease: "power2.out" }, 3.45)
-      x.add(() => { gsap.set(n, { clearProps: "width,height" }) }, 4.4)
-      // com o mouse em cima, a conversa termina de aparecer e só então espera
-      x.add(() => { if (parado.current) x.pause() }, 4.5)
-      x.to({}, { duration: 4.6 })
-      x.to([a, v, n], { autoAlpha: 0, y: -18, filter: "blur(8px)", duration: 0.5, stagger: 0.07, ease: "power2.in" })
-      tl.current = x
-    }, w)
-    return () => { ctx.revert(); tl.current = null }
-  }, [i, reduced])
-
-  React.useEffect(() => {
-    if (!visible || (hover && (tl.current?.time() || 0) > 4.4)) tl.current?.pause()
-    else tl.current?.resume()
-  }, [hover, visible, i, reduced])
-
-  return (
-    <div className="cnl-chat" ref={wrap} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)} data-chat="">
-      <div className="cnl-b cnl-b-alert" ref={alerta} data-depth="1.4">
-        <span className="cnl-b-dot" aria-hidden="true" />
-        <p>{c.alerta}</p>
-      </div>
-      <div className="cnl-b cnl-b-alert duvida" ref={voz} data-depth="0.4">
-        <p>{c.video}</p>
-      </div>
-      <div className="cnl-b cnl-b-agent" ref={nos} data-depth="0.8">
-        <div className="cnl-typing" ref={pontos} aria-hidden="true"><i /><i /><i /></div>
-        <div className="cnl-b-in" ref={corpo}>
-          <span className="cnl-b-dot" aria-hidden="true" />
-          <div>
-            <p className="cnl-b-text"><Words text={c.resposta} /></p>
-            <a className="cnl-b-link" data-link="" href={"#" + c.link} onClick={(e) => ir("#" + c.link, e)}>Ver o serviço</a>
-          </div>
-        </div>
-      </div>
-      <div className="cnl-scenes" role="group" aria-label="Situações">
-        {cenas.map((s, k) => (
-          <button key={s.label} className="cnl-scene" aria-pressed={k === i} onClick={() => setI(k)}>
-            {s.label}
-            <i aria-hidden="true" />
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 const FRASE = "Estudamos a vida que existe na água para dizer como ela está."
 
@@ -102,7 +23,6 @@ function useMergulho(palco: React.RefObject<HTMLDivElement>, agua: React.RefObje
     const palavras = gsap.utils.toArray<HTMLElement>("[data-frase] span", a)
     if (reduced) return
     const linha = a.querySelector("path")!
-    const conversa = p.querySelector<HTMLElement>("[data-chat]")
     let nivel = 0
     const st = ScrollTrigger.create({ trigger: p, start: "top top", end: () => "+=" + innerHeight * 2.1, pin: true, anticipatePin: 1, refreshPriority: 1, onUpdate: (s) => { nivel = s.progress } })
 
@@ -149,8 +69,6 @@ function useMergulho(palco: React.RefObject<HTMLDivElement>, agua: React.RefObje
       }
       linha.setAttribute("d", d)
       a.style.clipPath = `path("${d}L${w} ${h + 60}L0 ${h + 60}Z")`
-      // os cartões ficam na frente do vidro e somem quando a água chega
-      if (conversa) { conversa.style.opacity = String(1 - clamp(sobe * 3.2, 0, 1)); conversa.style.visibility = sobe > 0.3 ? "hidden" : "" }
       a.style.visibility = sobe > 0 ? "visible" : "hidden"
       palavras.forEach((s, k) => { s.style.opacity = String(0.22 + 0.78 * clamp(((nivel - 0.4) / 0.38) * palavras.length - k, 0, 1)) })
       const agora = sobe > 0.55
@@ -165,7 +83,7 @@ function useMergulho(palco: React.RefObject<HTMLDivElement>, agua: React.RefObje
     gsap.ticker.add(passo)
     const ro = new ResizeObserver(() => gotas?.resize())
     ro.observe(canvas)
-    return () => { gsap.ticker.remove(passo); ro.disconnect(); io.disconnect(); st.kill(); a.removeAttribute("style"); conversa?.removeAttribute("style"); palavras.forEach((s) => s.removeAttribute("style")) }
+    return () => { gsap.ticker.remove(passo); ro.disconnect(); io.disconnect(); st.kill(); a.removeAttribute("style"); palavras.forEach((s) => s.removeAttribute("style")) }
   }, [reduced])
 }
 
@@ -220,7 +138,6 @@ export function Hero({ ir, falar }: { ir: Ir; falar: () => void }) {
               <div className="cnl-vista-drift" data-vista-drift=""><Video ref={cima} nome="barragem" celular="barragem-celular" /></div>
             </div>
             <div className="cnl-vista-shade" aria-hidden="true" />
-            <Conversa ir={ir} />
             <div className="agua" ref={agua}>
               <Video ref={baixo} nome="fundo" />
               <p data-frase="">{FRASE.split(" ").map((w, k) => <React.Fragment key={k}><span>{w}</span> </React.Fragment>)}</p>

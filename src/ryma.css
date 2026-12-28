@@ -48,7 +48,6 @@ body { margin: 0; background: #f7f8f6; }
 .palco { height: 100vh; height: 100svh; }
 .cnl-vista.cnl-hero-vista { height: 100%; }
 .cnl-hero-vista .cnl-img { object-position: 50% 42%; }
-.cnl-chat { gap: 14px; padding: 96px 20px 100px; }
 .cnl-b { font-size: 17px; line-height: 1.5; border-radius: 16px; }
 .cnl-b-alert { max-width: 340px; margin-left: 150px; padding: 16px 22px 16px 18px; }
 .cnl-b-alert .cnl-b-dot { background: #ffb35c; }
@@ -56,9 +55,6 @@ body { margin: 0; background: #f7f8f6; }
 .cnl-b-agent { max-width: 370px; margin-right: 150px; }
 .cnl-b-in { padding: 18px 24px 18px 18px; }
 .cnl-b-link { min-height: 32px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.cnl-scenes { bottom: 30px; background: rgb(6 33 43 / 0.62); }
-.cnl-scene { height: 42px; padding: 0 17px; font-size: 15px; color: #fff; }
-.cnl-chat { z-index: 4; }
 .agua { z-index: 2; }
 .vidro { z-index: 3; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .agua { position: absolute; inset: 0; visibility: hidden; background: #06303d; color: #fff; }
@@ -275,8 +271,6 @@ dialog.cnl-dialog-box { position: fixed; inset: 0; margin: auto; border: 0; widt
   .cnl-b-alert { margin-left: 30px; max-width: 290px; }
   .duvida { margin-left: 90px; }
   .cnl-b-agent { margin-right: 20px; max-width: 310px; }
-  .cnl-scenes { max-width: calc(100% - 20px); }
-  .cnl-scene { padding: 0 10px; font-size: 14px; }
   .empresa, .servicos, .clientes { padding-inline: 18px; }
   .cnl-stat-grid { grid-template-columns: 1fr 1fr; }
   .cnl-stat { padding: 20px 12px 20px 0 !important; border-left: 0 !important; }
@@ -303,7 +297,6 @@ dialog.cnl-dialog-box { position: fixed; inset: 0; margin: auto; border: 0; widt
   .agua { position: relative; visibility: visible; height: 100svh; }
   .palco { height: auto; }
   .cnl-hero-vista { height: auto !important; }
-  .cnl-chat { height: 100svh; position: relative; }
-  .cnl-hero-vista > .cnl-vista-media { bottom: 100svh; }
+  .palco .cnl-hero-vista > .cnl-vista-media { position: relative; inset: auto; height: 100svh; }
   .cnl-hero-vista > .cnl-vista-shade { bottom: 100svh; }
 }
