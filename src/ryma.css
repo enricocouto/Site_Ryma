@@ -44,10 +44,6 @@ body { margin: 0; background: #f7f8f6; }
 .cnl-nav.is-topo .cnl-brand, .cnl-nav.is-topo .cnl-nav-end .cnl-pill { opacity: 0; visibility: hidden; }
 
 .quadro img { max-width: 100%; max-height: 58px; width: auto; height: auto; object-fit: contain; }
-.cnl-hero-stage { margin-top: 40px; }
-.palco { height: 100vh; height: 100svh; }
-.cnl-vista.cnl-hero-vista { height: 100%; }
-.cnl-hero-vista .cnl-img { object-position: 50% 42%; }
 .cnl-b { font-size: 17px; line-height: 1.5; border-radius: 16px; }
 .cnl-b-alert { max-width: 340px; margin-left: 150px; padding: 16px 22px 16px 18px; }
 .cnl-b-alert .cnl-b-dot { background: #ffb35c; }
@@ -55,13 +51,6 @@ body { margin: 0; background: #f7f8f6; }
 .cnl-b-agent { max-width: 370px; margin-right: 150px; }
 .cnl-b-in { padding: 18px 24px 18px 18px; }
 .cnl-b-link { min-height: 32px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.agua { z-index: 2; }
-.vidro { z-index: 3; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.agua { position: absolute; inset: 0; visibility: hidden; background: #06303d; color: #fff; }
-.agua svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.agua .cnl-img { object-position: 50% 0; }
-.agua path { fill: none; stroke: rgb(225 255 250 / 0.75); stroke-width: 3; }
-.agua p { position: absolute; left: 50%; top: 50%; width: min(15em, 88vw); translate: -50% -50%; text-align: center; font-family: var(--cnl-serif); font-size: clamp(38px, 6vw, 88px); line-height: 1.04; letter-spacing: -0.025em; text-shadow: 0 2px 40px rgb(3 28 37 / 0.6); text-wrap: balance; }
 
 /* empresa */
 .empresa { max-width: 1240px; margin: 0 auto; padding: clamp(90px, 12vw, 170px) 28px clamp(60px, 8vw, 110px); }
@@ -267,7 +256,6 @@ dialog.cnl-dialog-box { position: fixed; inset: 0; margin: auto; border: 0; widt
   .abertura-logo { max-width: 340px; }
   .abertura p { margin: 16px 0 24px; }
   .abertura .cnl-pill { width: 100%; }
-  .cnl-hero-stage { margin-top: 26px; }
   .cnl-b-alert { margin-left: 30px; max-width: 290px; }
   .duvida { margin-left: 90px; }
   .cnl-b-agent { margin-right: 20px; max-width: 310px; }
@@ -294,9 +282,4 @@ dialog.cnl-dialog-box { position: fixed; inset: 0; margin: auto; border: 0; widt
 @media (max-width: 420px) { .cnl-foot-top { grid-template-columns: minmax(0, 1fr); } .cnl-nav-end .cnl-pill { padding: 0 14px; } }
 @media (prefers-reduced-motion: reduce) {
   .cnl-root *, .cnl-root *::before { animation: none !important; transition: none !important; }
-  .agua { position: relative; visibility: visible; height: 100svh; }
-  .palco { height: auto; }
-  .cnl-hero-vista { height: auto !important; }
-  .palco .cnl-hero-vista > .cnl-vista-media { position: relative; inset: auto; height: 100svh; }
-  .cnl-hero-vista > .cnl-vista-shade { bottom: 100svh; }
 }
