@@ -28,7 +28,7 @@ export const empresas = [
   { ...foto("biosev"), kicker: "Sucroenergético", title: "Biosev", caption: "Era a segunda maior empresa de cana e etanol do país quando a Raízen a comprou, em 2021." },
   { ...foto("queiroz-galvao"), kicker: "Energia", title: "Queiroz Galvão Energia", caption: "Geradora de energia renovável que deu origem à atual Ibitu Energia." },
   { ...foto("biodiversitas"), kicker: "Conservação", title: "Biodiversitas", caption: "A fundação que publicou o livro vermelho da fauna ameaçada de Minas Gerais." },
-  { ...foto("afluente"), kicker: "Energia", title: "Afluente", caption: "Opera duas pequenas centrais hidrelétricas no oeste da Bahia." },
-  { ...foto("goias-sul"), kicker: "Energia", title: "Goiás Sul", caption: "Duas pequenas centrais hidrelétricas no rio Veríssimo, em Goiás, com 48 MW." },
+  { ...foto("afluente"), kicker: "Energia", title: "Afluente", caption: "Gera energia em usinas hidrelétricas nos rios do oeste da Bahia." },
+  { ...foto("goias-sul"), kicker: "Energia", title: "Goiás Sul", caption: "Gera 48 MW em usinas hidrelétricas no rio Veríssimo, em Goiás." },
   { ...foto("labfert"), kicker: "Laboratório", title: "Labfert Análises", caption: "Laboratório de Uberaba que analisa água e fertilizantes." },
 ]

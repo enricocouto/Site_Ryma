@@ -96,7 +96,7 @@ const ABAS = [
     <>
       <div className="usinas">
         <ul><li><b>Hidrelétricas</b></li>{["Retiro Baixo", "Ferreira Gomes", "Santa Clara", "Jauru", "Itaocara I"].map((u) => <li key={u}>{u}</li>)}</ul>
-        <ul><li><b>Pequenas centrais</b></li>{["Indaiá Grande", "Paracambi", "Senhora do Porto", "Serra das Agulhas"].map((u) => <li key={u}>{u}</li>)}</ul>
+        <ul><li><b>Centrais hidrelétricas</b></li>{["Indaiá Grande", "Paracambi", "Senhora do Porto", "Serra das Agulhas"].map((u) => <li key={u}>{u}</li>)}</ul>
       </div>
       <p className="nota">Para a UHE Jupiá, em São Paulo, elaborou os programas de macrófitas aquáticas e de mexilhão-dourado.</p>
     </>
