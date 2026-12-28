@@ -208,7 +208,7 @@ export function Hero({ ir, falar }: { ir: Ir; falar: () => void }) {
   return (
     <section className="cnl-hero" data-sec="top">
       <div className="abertura">
-        <Video nome="superficie" celular="superficie-celular" />
+        <Video nome="superficie" av1 celular="superficie-celular" />
         <div className="abertura-in">
           <img className="abertura-logo" data-logo="" src={asset("logo-ryma-branca.svg")} alt="Ryma Recursos Hídricos" width="589" height="165" />
           <div className="abertura-texto">

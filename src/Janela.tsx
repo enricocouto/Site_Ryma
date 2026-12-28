@@ -19,7 +19,7 @@ export function Janela({ videos, ativo = 0, className, children, foto }: { video
   )
 }
 
-export const Video = React.forwardRef<HTMLVideoElement, { nome: string; ligado?: boolean; celular?: string; className?: string }>(function Video({ nome, ligado = true, celular, className }, fora) {
+export const Video = React.forwardRef<HTMLVideoElement, { nome: string; ligado?: boolean; av1?: boolean; celular?: string; className?: string }>(function Video({ nome, ligado = true, av1, celular, className }, fora) {
   const el = React.useRef<HTMLVideoElement | null>(null)
   const reduced = useReduced()
   const [arquivo] = React.useState(() => (celular && window.matchMedia("(max-aspect-ratio: 4/5)").matches ? celular : nome))
@@ -41,13 +41,16 @@ export const Video = React.forwardRef<HTMLVideoElement, { nome: string; ligado?:
       ref={(n) => { el.current = n; if (typeof fora === "function") fora(n); else if (fora) fora.current = n }}
       className={"cnl-img " + (className || "")}
       data-ok={ligado}
-      src={asset("video/" + arquivo + ".mp4")}
       poster={asset("video/" + arquivo + ".webp")}
       muted
       loop
       playsInline
       preload="none"
       aria-hidden="true"
-    />
+    >
+      {/* AV1 guarda mais detalhe no mesmo peso; quem não lê o formato usa o segundo arquivo */}
+      {av1 ? <source src={asset("video/" + arquivo + "-av1.mp4")} type='video/mp4; codecs="av01.0.12M.08"' /> : null}
+      <source src={asset("video/" + arquivo + ".mp4")} type="video/mp4" />
+    </video>
   )
 })
