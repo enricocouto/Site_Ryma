@@ -36,6 +36,7 @@ export function Rafael() {
 }
 
 const N = 64
+const PASSO = 3 // de quantos em quantos quadros a sequência é carregada
 const suave = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
 const metros = (u: number) => Math.min(16.17, 16.6 * suave(0.12, 0.92, u))
 
@@ -64,7 +65,7 @@ export function Pampulha() {
       }
       // primeiro o começo e o fim, depois os do meio
       const ordem = [0, 63, ...[8, 4, 2, 1].flatMap((d) => Array.from({ length: N }, (_, i) => i).filter((i) => i % d === 0 && (d === 8 || i % (d * 2) !== 0)))]
-      ;[...new Set(ordem)].forEach(pedir)
+      ;[...new Set(ordem)].filter((i) => i % PASSO === 0).forEach(pedir)
     }
     const medir = () => {
       const w = c.clientWidth, h = c.clientHeight
