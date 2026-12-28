@@ -12,25 +12,25 @@
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <canvas id="agua" aria-hidden="true"></canvas>
+  <canvas id="gotas" aria-hidden="true"></canvas>
 
   <header class="topo">
     <a href="#inicio" class="marca"><img src="/logo-ryma-branca.png" alt="Ryma Recursos Hídricos" width="589" height="165"></a>
     <nav aria-label="Principal">
       <a href="#servicos">Serviços</a>
-      <a href="#empresa">Empresa</a>
       <a href="#clientes">Clientes</a>
+      <a href="#empresa">Empresa</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="botao" href="https://wa.me/5531992950355" target="_blank" rel="noopener">WhatsApp</a>
     <details class="menu">
       <summary>Menu</summary>
-      <nav aria-label="Menu"><a href="#servicos">Serviços</a><a href="#empresa">Empresa</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a></nav>
+      <nav aria-label="Menu"><a href="#servicos">Serviços</a><a href="#clientes">Clientes</a><a href="#empresa">Empresa</a><a href="#contato">Contato</a></nav>
     </details>
   </header>
 
   <main id="conteudo">
     <section class="abertura" id="inicio">
-      <i id="sentinela" aria-hidden="true"></i>
       <div class="chamada">
         <h1>Consultoria em recursos hídricos</h1>
         <p>Limnologia e qualidade das águas para os setores elétrico, de mineração e sucroenergético.</p>
@@ -57,90 +57,134 @@
     <section class="mergulho" id="mergulho">
       <div class="preso">
         <p class="frase"><span>Estudamos</span> <span>a</span> <span>vida</span> <span>que</span> <span>existe</span> <span>na</span> <span>água</span> <span>para</span> <span>dizer</span> <span>como</span> <span>ela</span> <span>está.</span></p>
-        <p class="nota">Este é um disco de Secchi. A profundidade em que ele some de vista mede a transparência da água.</p>
-      </div>
-    </section>
-
-    <section class="servicos" id="servicos">
-      <h2>Serviços</h2>
-      <div class="grupos">
-          <div class="grupo"><h3>Qualidade da água</h3><ul><li>Diagnóstico e monitoramento limnológico e da qualidade das águas</li><li>Monitoramento de efluentes</li></ul></div>
-          <div class="grupo"><h3>Vida aquática</h3><ul><li>Amostragem e laudos das comunidades hidrobiológicas</li><li>Fitoplâncton e densidade de cianobactérias</li><li>Zooplâncton</li><li>Macroinvertebrados bentônicos e malacofauna</li></ul></div>
-          <div class="grupo"><h3>Espécies invasoras e plantas</h3><ul><li>Monitoramento e capacitação para controle do mexilhão-dourado</li><li>Monitoramento e manejo das macrófitas aquáticas</li></ul></div>
-          <div class="grupo"><h3>Rios e reservatórios</h3><ul><li>Modelagens matemáticas</li><li>Levantamentos batimétricos</li><li>Plano Ambiental de Conservação e Uso do Entorno do Reservatório Artificial (PACUERA)</li></ul></div>
-          <div class="grupo"><h3>Capacitação</h3><ul><li>Treinamento em amostragens e interpretação de laudos limnológicos</li></ul></div>
-      </div>
-    </section>
-
-    <section class="empresa" id="empresa">
-      <img class="foto" src="/reservatorio.webp" alt="Barragem e reservatório cercados por mata" width="1600" height="1066" loading="lazy">
-      <div class="texto">
-        <h2>A empresa</h2>
-        <p>A Ryma elabora estudos e diagnósticos de limnologia e qualidade das águas. A equipe faz amostragens e laudos hidrobiológicos, monitora e maneja espécies aquáticas invasoras e modela rios e reservatórios.</p>
-        <p>O foco são projetos de monitoramento, controle e recuperação de ecossistemas aquáticos.</p>
-        <div class="pessoa">
-          <h3>Rafael Resck</h3>
-          <p class="cargo">Sócio-diretor e responsável técnico</p>
-          <p>Biólogo e mestre em Ecologia, Conservação e Manejo da Vida Silvestre pela UFMG, com curso em Manejo Integrado de Recursos Hídricos pelo Instituto Unesco/IHE, em Delft, na Holanda. Consultor desde 2007.</p>
-          <a href="http://rymaambiental.com.br/wp-content/uploads/2019/07/Curriculo-Rafael-Resck-1.pdf" target="_blank" rel="noopener">Ver currículo completo (PDF)</a>
+        <div class="seres">
+          <article class="ser" data-ser="fito"><div class="figura"></div><div><h3>Fitoplâncton</h3><p>Algas microscópicas que vivem em suspensão e fazem fotossíntese. Respondem rápido ao excesso de nutrientes, por isso estão entre os primeiros sinais de que a água está mudando.</p></div></article>
+          <article class="ser" data-ser="ciano"><div class="figura"></div><div><h3>Cianobactérias</h3><p>Algumas espécies produzem toxinas. Em alta densidade, podem comprometer o abastecimento, a pesca e o lazer. A contagem de células mostra quando é hora de agir.</p></div></article>
+          <article class="ser" data-ser="zoo"><div class="figura"></div><div><h3>Zooplâncton</h3><p>Animais minúsculos que comem algas e alimentam os peixes. As espécies presentes, e quantas são, ajudam a entender o equilíbrio do reservatório.</p></div></article>
+          <article class="ser" data-ser="macro"><div class="figura"></div><div><h3>Macroinvertebrados bentônicos</h3><p>Larvas de insetos, vermes e moluscos que vivem no fundo. Como quase não se deslocam, guardam o histórico do que aconteceu naquele trecho do rio.</p></div></article>
+          <article class="ser" data-ser="planta"><div class="figura"></div><div><h3>Macrófitas aquáticas</h3><p>Plantas que se veem a olho nu, como o aguapé. Em excesso, cobrem a superfície, reduzem o oxigênio da água e podem chegar às tomadas d’água das usinas.</p></div></article>
+          <article class="ser" data-ser="mexilhao"><div class="figura"></div><div><h3>Mexilhão-dourado</h3><p>Molusco invasor vindo da Ásia. Forma colônias em grades e tubulações e pega carona em barcos e equipamentos de um rio para outro.</p></div></article>
         </div>
       </div>
     </section>
 
+    <section class="servicos" id="servicos">
+      <div class="abre">
+        <h2>Serviços</h2>
+        <p>Do primeiro diagnóstico ao plano de manejo, para quem precisa conhecer, licenciar ou recuperar um corpo d’água.</p>
+      </div>
+      <div class="grupos">
+          <section class="grupo"><h3>Qualidade da água</h3><ul><li><h4>Diagnóstico e monitoramento limnológico</h4><p>Coletas periódicas que medem as condições físicas, químicas e biológicas de rios, lagos e reservatórios e mostram como elas mudam ao longo do ano.</p></li><li><h4>Monitoramento de efluentes</h4><p>Análise do que é lançado no corpo d’água e do efeito acima e abaixo do ponto de lançamento.</p></li></ul></section>
+          <section class="grupo"><h3>Vida aquática</h3><ul><li><h4>Laudos das comunidades hidrobiológicas</h4><p>Amostragem em campo, identificação dos organismos e laudo técnico com a interpretação dos resultados.</p></li><li><h4>Fitoplâncton e cianobactérias</h4><p>Identificação das algas e contagem da densidade de cianobactérias.</p></li><li><h4>Zooplâncton</h4><p>Composição e abundância dos microcrustáceos, rotíferos e outros animais em suspensão.</p></li><li><h4>Macroinvertebrados bentônicos e malacofauna</h4><p>Levantamento dos organismos do fundo, incluindo os moluscos.</p></li></ul></section>
+          <section class="grupo"><h3>Invasoras e plantas</h3><ul><li><h4>Controle do mexilhão-dourado</h4><p>Monitoramento da presença do molusco e capacitação das equipes para conter o avanço.</p></li><li><h4>Manejo das macrófitas aquáticas</h4><p>Acompanhamento das áreas ocupadas pelas plantas e definição de como manejá-las.</p></li></ul></section>
+          <section class="grupo"><h3>Rios e reservatórios</h3><ul><li><h4>Modelagens matemáticas</h4><p>Simulações do comportamento de rios e reservatórios para comparar cenários antes de decidir.</p></li><li><h4>Levantamentos batimétricos</h4><p>Medição das profundidades para conhecer o relevo do fundo e o volume do reservatório.</p></li><li><h4>PACUERA</h4><p>Plano Ambiental de Conservação e Uso do Entorno do Reservatório Artificial, que organiza como as margens podem ser usadas e protegidas.</p></li></ul></section>
+          <section class="grupo"><h3>Capacitação</h3><ul><li><h4>Treinamento em amostragem e laudos</h4><p>Formação de equipes para coletar corretamente e para ler e interpretar laudos limnológicos.</p></li></ul></section>
+      </div>
+    </section>
+
     <section class="clientes" id="clientes">
-      <h2>Mais clientes atendidos</h2>
-      <ul class="logos">
-          <li><img src="/clientes/neoenergia.webp" alt="Neoenergia" width="161" height="65" style="--k:1.57" loading=lazy></li>
-          <li><img src="/clientes/light.webp" alt="Light" width="126" height="143" style="--k:0.94" loading=lazy></li>
-          <li><img src="/clientes/omega.webp" alt="Omega Energia" width="191" height="56" style="--k:1.85" loading=lazy></li>
-          <li><img src="/clientes/contourglobal.webp" alt="ContourGlobal" width="181" height="54" style="--k:1.83" loading=lazy></li>
-          <li><img src="/clientes/golder.webp" alt="Golder Associates" width="186" height="71" style="--k:1.62" loading=lazy></li>
-          <li><img src="/clientes/srk.webp" alt="SRK Consulting" width="185" height="20" style="--k:3.04" loading=lazy></li>
-          <li><img src="/clientes/jaguar.webp" alt="Jaguar Mining" width="196" height="53" style="--k:1.92" loading=lazy></li>
-          <li><img src="/clientes/j-mendes.webp" alt="J. Mendes" width="276" height="59" style="--k:2.16" loading=lazy></li>
-          <li><img src="/clientes/ferro.webp" alt="Ferro+" width="100" height="100" style="--k:1.00" loading=lazy></li>
-          <li><img src="/clientes/jmn.webp" alt="JMN" width="97" height="33" style="--k:1.71" loading=lazy></li>
-          <li><img src="/clientes/guanhaes.webp" alt="Guanhães Energia" width="170" height="72" style="--k:1.54" loading=lazy></li>
-          <li><img src="/clientes/uhe-baguari.webp" alt="Consórcio UHE Baguari" width="194" height="60" style="--k:1.80" loading=lazy></li>
-          <li><img src="/clientes/pch-paracambi.webp" alt="PCH Paracambi, Lightger" width="137" height="108" style="--k:1.13" loading=lazy></li>
-          <li><img src="/clientes/rbe.webp" alt="Retiro Baixo Energética" width="158" height="124" style="--k:1.13" loading=lazy></li>
-          <li><img src="/clientes/minas-pch.webp" alt="MinasPCH" width="144" height="101" style="--k:1.19" loading=lazy></li>
-          <li><img src="/clientes/cesc.webp" alt="Companhia Energética Santa Clara" width="168" height="50" style="--k:1.83" loading=lazy></li>
-          <li><img src="/clientes/dme.webp" alt="DME Poços de Caldas" width="185" height="70" style="--k:1.63" loading=lazy></li>
-          <li><img src="/clientes/delta.webp" alt="Delta Sucroenergia" width="164" height="55" style="--k:1.73" loading=lazy></li>
-          <li><img src="/clientes/orteng.webp" alt="Orteng" width="162" height="89" style="--k:1.35" loading=lazy></li>
-          <li><img src="/clientes/fundep.webp" alt="Fundep" width="170" height="103" style="--k:1.28" loading=lazy></li>
-          <li><img src="/clientes/fco.webp" alt="Fundação Christiano Ottoni" width="174" height="102" style="--k:1.31" loading=lazy></li>
-          <li><img src="/clientes/tech.webp" alt="Tech Engenharia de Processos" width="172" height="62" style="--k:1.67" loading=lazy></li>
-          <li><img src="/clientes/contrata.webp" alt="Contrata Consultoria e Tratamento de Águas" width="188" height="60" style="--k:1.77" loading=lazy></li>
-          <li><img src="/clientes/lume.webp" alt="Lume Estratégia Ambiental" width="139" height="132" style="--k:1.03" loading=lazy></li>
-          <li><img src="/clientes/mlt.webp" alt="MLT Engenharia de Projetos Ambientais" width="194" height="124" style="--k:1.25" loading=lazy></li>
-          <li><img src="/clientes/dimensao.webp" alt="Dimensão Planejamento e Gestão Ambiental" width="157" height="82" style="--k:1.38" loading=lazy></li>
-          <li><img src="/clientes/detzel.webp" alt="Detzel Consulting" width="127" height="128" style="--k:1.00" loading=lazy></li>
-          <li><img src="/clientes/cerne.webp" alt="Cerne Ambiental" width="196" height="72" style="--k:1.65" loading=lazy></li>
-          <li><img src="/clientes/bioetica.webp" alt="Bioética Ambiental" width="185" height="47" style="--k:1.98" loading=lazy></li>
-          <li><img src="/clientes/biocev.webp" alt="Biocev" width="190" height="40" style="--k:2.18" loading=lazy></li>
-          <li><img src="/clientes/amplo.webp" alt="Amplo" width="192" height="60" style="--k:1.79" loading=lazy></li>
-          <li><img src="/clientes/ichthyology.webp" alt="Ichthyology Consultoria Ambiental" width="112" height="114" style="--k:0.99" loading=lazy></li>
+      <div class="abre">
+        <h2>43 clientes em energia, mineração, cana e gestão pública</h2>
+        <div class="filtros" role="group" aria-label="Filtrar clientes por setor"><button type="button" data-filtro="todos" aria-pressed="true">Todos <span>43</span></button><button type="button" data-filtro="energia" aria-pressed="false">Energia <span>15</span></button><button type="button" data-filtro="mineracao" aria-pressed="false">Mineração <span>5</span></button><button type="button" data-filtro="cana" aria-pressed="false">Sucroenergético <span>2</span></button><button type="button" data-filtro="publico" aria-pressed="false">Poder público e fundações <span>6</span></button><button type="button" data-filtro="consultoria" aria-pressed="false">Engenharia e consultoria <span>15</span></button></div>
+      </div>
+      <ul class="logos" aria-live="polite">
+          <li data-setor="mineracao" style="view-transition-name:c-vale"><img src="/clientes/vale.webp" alt="Vale" width="272" height="105" style="--k:1.61" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-cemig"><img src="/clientes/cemig.webp" alt="Cemig" width="234" height="60" style="--k:1.97" loading=lazy></li>
+          <li data-setor="publico" style="view-transition-name:c-fundacao-renova"><img src="/clientes/fundacao-renova.webp" alt="Fundação Renova" width="266" height="80" style="--k:1.82" loading=lazy></li>
+          <li data-setor="publico" style="view-transition-name:c-prefeitura-bh"><img src="/clientes/prefeitura-bh.webp" alt="Prefeitura de Belo Horizonte" width="286" height="95" style="--k:1.74" loading=lazy></li>
+          <li data-setor="publico" style="view-transition-name:c-governo-de-minas"><img src="/clientes/governo-de-minas.webp" alt="Governo de Minas" width="250" height="110" style="--k:1.51" loading=lazy></li>
+          <li data-setor="cana" style="view-transition-name:c-biosev"><img src="/clientes/biosev.webp" alt="Biosev" width="263" height="104" style="--k:1.59" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-queiroz-galvao"><img src="/clientes/queiroz-galvao.webp" alt="Queiroz Galvão Energia" width="278" height="72" style="--k:1.96" loading=lazy></li>
+          <li data-setor="publico" style="view-transition-name:c-biodiversitas"><img src="/clientes/biodiversitas.webp" alt="Biodiversitas" width="211" height="152" style="--k:1.18" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-afluente"><img src="/clientes/afluente.webp" alt="Afluente, Grupo Neoenergia" width="345" height="130" style="--k:1.63" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-goias-sul"><img src="/clientes/goias-sul.webp" alt="Goiás Sul, Grupo Neoenergia" width="284" height="105" style="--k:1.64" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-labfert"><img src="/clientes/labfert.webp" alt="Labfert Análises" width="292" height="82" style="--k:1.89" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-neoenergia"><img src="/clientes/neoenergia.webp" alt="Neoenergia" width="161" height="65" style="--k:1.57" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-light"><img src="/clientes/light.webp" alt="Light" width="126" height="143" style="--k:0.94" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-omega"><img src="/clientes/omega.webp" alt="Omega Energia" width="191" height="56" style="--k:1.85" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-contourglobal"><img src="/clientes/contourglobal.webp" alt="ContourGlobal" width="181" height="54" style="--k:1.83" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-golder"><img src="/clientes/golder.webp" alt="Golder Associates" width="186" height="71" style="--k:1.62" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-srk"><img src="/clientes/srk.webp" alt="SRK Consulting" width="185" height="20" style="--k:3.04" loading=lazy></li>
+          <li data-setor="mineracao" style="view-transition-name:c-jaguar"><img src="/clientes/jaguar.webp" alt="Jaguar Mining" width="196" height="53" style="--k:1.92" loading=lazy></li>
+          <li data-setor="mineracao" style="view-transition-name:c-j-mendes"><img src="/clientes/j-mendes.webp" alt="J. Mendes" width="276" height="59" style="--k:2.16" loading=lazy></li>
+          <li data-setor="mineracao" style="view-transition-name:c-ferro"><img src="/clientes/ferro.webp" alt="Ferro+" width="100" height="100" style="--k:1.00" loading=lazy></li>
+          <li data-setor="mineracao" style="view-transition-name:c-jmn"><img src="/clientes/jmn.webp" alt="JMN" width="97" height="33" style="--k:1.71" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-guanhaes"><img src="/clientes/guanhaes.webp" alt="Guanhães Energia" width="170" height="72" style="--k:1.54" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-uhe-baguari"><img src="/clientes/uhe-baguari.webp" alt="Consórcio UHE Baguari" width="194" height="60" style="--k:1.80" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-pch-paracambi"><img src="/clientes/pch-paracambi.webp" alt="PCH Paracambi, Lightger" width="137" height="108" style="--k:1.13" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-rbe"><img src="/clientes/rbe.webp" alt="Retiro Baixo Energética" width="158" height="124" style="--k:1.13" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-minas-pch"><img src="/clientes/minas-pch.webp" alt="MinasPCH" width="144" height="101" style="--k:1.19" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-cesc"><img src="/clientes/cesc.webp" alt="Companhia Energética Santa Clara" width="168" height="50" style="--k:1.83" loading=lazy></li>
+          <li data-setor="energia" style="view-transition-name:c-dme"><img src="/clientes/dme.webp" alt="DME Poços de Caldas" width="185" height="70" style="--k:1.63" loading=lazy></li>
+          <li data-setor="cana" style="view-transition-name:c-delta"><img src="/clientes/delta.webp" alt="Delta Sucroenergia" width="164" height="55" style="--k:1.73" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-orteng"><img src="/clientes/orteng.webp" alt="Orteng" width="162" height="89" style="--k:1.35" loading=lazy></li>
+          <li data-setor="publico" style="view-transition-name:c-fundep"><img src="/clientes/fundep.webp" alt="Fundep" width="170" height="103" style="--k:1.28" loading=lazy></li>
+          <li data-setor="publico" style="view-transition-name:c-fco"><img src="/clientes/fco.webp" alt="Fundação Christiano Ottoni" width="174" height="102" style="--k:1.31" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-tech"><img src="/clientes/tech.webp" alt="Tech Engenharia de Processos" width="172" height="62" style="--k:1.67" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-contrata"><img src="/clientes/contrata.webp" alt="Contrata Consultoria e Tratamento de Águas" width="188" height="60" style="--k:1.77" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-lume"><img src="/clientes/lume.webp" alt="Lume Estratégia Ambiental" width="139" height="132" style="--k:1.03" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-mlt"><img src="/clientes/mlt.webp" alt="MLT Engenharia de Projetos Ambientais" width="194" height="124" style="--k:1.25" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-dimensao"><img src="/clientes/dimensao.webp" alt="Dimensão Planejamento e Gestão Ambiental" width="157" height="82" style="--k:1.38" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-detzel"><img src="/clientes/detzel.webp" alt="Detzel Consulting" width="127" height="128" style="--k:1.00" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-cerne"><img src="/clientes/cerne.webp" alt="Cerne Ambiental" width="196" height="72" style="--k:1.65" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-bioetica"><img src="/clientes/bioetica.webp" alt="Bioética Ambiental" width="185" height="47" style="--k:1.98" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-biocev"><img src="/clientes/biocev.webp" alt="Biocev" width="190" height="40" style="--k:2.18" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-amplo"><img src="/clientes/amplo.webp" alt="Amplo" width="192" height="60" style="--k:1.79" loading=lazy></li>
+          <li data-setor="consultoria" style="view-transition-name:c-ichthyology"><img src="/clientes/ichthyology.webp" alt="Ichthyology Consultoria Ambiental" width="112" height="114" style="--k:0.99" loading=lazy></li>
       </ul>
     </section>
 
-    <section class="contato" id="contato">
-      <div>
-        <h2>Fale com a Ryma</h2>
-        <dl>
-          <dt>WhatsApp</dt><dd><a href="https://wa.me/5531992950355" target="_blank" rel="noopener">(31) 99295-0355</a></dd>
-          <dt>Telefone</dt><dd><a href="tel:+553135820353">(31) 3582-0353</a></dd>
-          <dt>Email</dt><dd><a href="mailto:contato@rymaambiental.com.br">contato@rymaambiental.com.br</a></dd>
-          <dt>Endereço</dt><dd>Rua Mares de Montanhas, 2445<br>Vale dos Cristais, Nova Lima, MG</dd>
-        </dl>
+    <section class="trabalho" id="trabalho">
+      <h2>Do planejamento ao laudo</h2>
+      <svg class="perfil" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+        <path class="agua" d="M0 40H1200V70C1130 78 1090 132 1000 150C900 170 860 236 740 238C640 240 600 176 500 168C400 160 360 196 280 176C190 154 150 84 0 66Z"/>
+        <path class="fundo" pathLength="1" d="M0 66C150 84 190 154 280 176C360 196 400 160 500 168C600 176 640 240 740 238C860 236 900 170 1000 150C1090 132 1130 78 1200 70"/>
+      </svg>
+      <ol>
+          <li><h3>Planejamento</h3><p>Definição dos pontos, da frequência e do que será medido, conforme o empreendimento e a licença.</p></li>
+          <li><h3>Campo</h3><p>Medições no local e coleta de água, sedimento e organismos.</p></li>
+          <li><h3>Análise</h3><p>Identificação e contagem dos organismos e interpretação dos parâmetros da água.</p></li>
+          <li><h3>Laudo</h3><p>Relatório técnico com o diagnóstico e as recomendações para controle ou recuperação.</p></li>
+      </ol>
+    </section>
+
+    <section class="empresa" id="empresa">
+      <div class="foto"><img src="/reservatorio.webp" alt="Barragem e reservatório cercados por mata" width="1600" height="1066" loading="lazy"></div>
+      <div class="texto">
+        <h2>A empresa</h2>
+        <p>A Ryma presta consultoria em recursos hídricos, com ampla experiência em estudos e diagnósticos de limnologia e qualidade das águas para os setores elétrico, de mineração e sucroenergético, entre outros.</p>
+        <p>A equipe é capacitada para fazer amostragens e laudos hidrobiológicos, monitorar e manejar espécies aquáticas invasoras e modelar rios e reservatórios. O foco são projetos de monitoramento, controle e recuperação de ecossistemas aquáticos.</p>
       </div>
+      <div class="pessoa">
+        <h3>Rafael Resck</h3>
+        <p class="cargo">Sócio-diretor e responsável técnico</p>
+        <p>Biólogo e mestre em Ecologia, Conservação e Manejo da Vida Silvestre pela UFMG, com ênfase em ecologia aquática. Fez o curso de Manejo Integrado de Recursos Hídricos do Instituto Unesco/IHE, em Delft, na Holanda. É consultor desde 2007.</p>
+        <a href="http://rymaambiental.com.br/wp-content/uploads/2019/07/Curriculo-Rafael-Resck-1.pdf" target="_blank" rel="noopener">Ver currículo completo (PDF)</a>
+      </div>
+      <div class="projetos">
+        <h3>Usinas que estão no currículo dele</h3>
+        <ul><li>UHE Retiro Baixo</li><li>UHE Ferreira Gomes</li><li>UHE Santa Clara</li><li>UHE Jauru</li><li>UHE Itaocara I</li><li>PCH Indaiá Grande</li><li>PCH Paracambi</li><li>PCH Senhora do Porto</li><li>PCH Serra das Agulhas</li></ul>
+        <p>Na UHE Jupiá, em São Paulo, elaborou os programas de monitoramento das macrófitas aquáticas e do mexilhão-dourado.</p>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <h2>Conte o que você precisa</h2>
       <form id="form">
-        <label>Nome<input name="nome" autocomplete="name" required></label>
-        <label>Empresa (opcional)<input name="empresa" autocomplete="organization"></label>
-        <label>Mensagem<textarea name="mensagem" rows="4" required></textarea></label>
-        <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+        <p class="recado">
+          Olá, sou <input id="nome" name="nome" aria-label="Seu nome" placeholder="seu nome" autocomplete="name">
+          da <input id="empresa-nome" name="empresa" aria-label="Sua empresa" placeholder="sua empresa" autocomplete="organization">
+          e preciso de <select id="servico" name="servico" aria-label="Serviço"><option value="">um serviço</option><option>diagnóstico e monitoramento limnológico</option><option>monitoramento de efluentes</option><option>laudos das comunidades hidrobiológicas</option><option>fitoplâncton e cianobactérias</option><option>zooplâncton</option><option>macroinvertebrados bentônicos e malacofauna</option><option>controle do mexilhão-dourado</option><option>manejo das macrófitas aquáticas</option><option>modelagens matemáticas</option><option>levantamentos batimétricos</option><option>PACUERA</option><option>treinamento em amostragem e laudos</option></select>
+          em <input id="local" name="local" aria-label="Cidade, rio ou usina" placeholder="cidade, rio ou usina">.
+        </p>
+        <a class="botao grande" id="enviar" href="https://wa.me/5531992950355" target="_blank" rel="noopener">Abrir no WhatsApp</a>
       </form>
+      <address>
+        <a href="tel:+5531992950355"><span>WhatsApp</span>(31) 99295-0355</a>
+        <a href="tel:+553135820353"><span>Telefone</span>(31) 3582-0353</a>
+        <a href="mailto:contato@rymaambiental.com.br"><span>Email</span>contato@rymaambiental.com.br</a>
+        <p><span>Endereço</span>Rua Mares de Montanhas, 2445<br>Vale dos Cristais, Nova Lima, MG</p>
+      </address>
     </section>
   </main>
 

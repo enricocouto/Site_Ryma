@@ -1,12 +1,15 @@
 // Água em tempo real (WebGL puro). Um único shader desenha a superfície, a
-// linha d'água, o que se vê por baixo dela e o disco de Secchi.
+// linha d'água e o que se vê por baixo dela.
+
+import ondulacao from './assets/ondulacao.webp'
 
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`
 
 const FRAG = `
 precision highp float;
 uniform vec2 uRes;
-uniform float uTime, uPitch, uDisc, uDiscX, uSeen;
+uniform float uTime, uPitch;
+uniform sampler2D uRipple;
 uniform vec3 uCam;
 uniform vec2 uPointer;
 
@@ -38,17 +41,45 @@ vec3 normalAt(vec2 p, float e){
 
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y);
+}
+float fbm(vec2 p){
+  float a = .5, s = 0.;
+  for (int i = 0; i < 5; i++){ s += a * vnoise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.1; a *= .5; }
+  return s;
+}
+
+// ondulação fina: quatro camadas de um mapa de normais de água
+vec2 ripple(vec2 p){
+  vec2 n = texture2D(uRipple, p * .043 + vec2(uTime * .008, uTime * .011)).xy
+         + texture2D(uRipple, p * .097 - vec2(uTime * .013, uTime * -.006)).xy
+         + texture2D(uRipple, vec2(-p.y, p.x) * .21 + vec2(uTime * .019, uTime * -.016)).xy
+         + texture2D(uRipple, p.yx * .47 - vec2(uTime * .027, uTime * .021)).xy;
+  return n * .5 - 1.;
+}
+
 // ---- céu
-vec3 sky(vec3 d){
+vec3 skyAt(vec3 d, float clouds){
   float y = max(d.y, 0.);
   float s = max(dot(d, SUN), 0.);
   vec3 c = mix(vec3(.115, .33, .39), vec3(.004, .050, .078), 1. - exp(-y * 6.5));
+  // nuvens altas, acesas em volta do sol
+  vec2 cp = d.xz / (y + .16) * vec2(.55, 1.15) + vec2(uTime * .004, 0.);
+  float cl = fbm(cp * 1.5 + fbm(cp * 2.6) * .9);
+  float cover = smoothstep(.36, .92, cl) * smoothstep(.0, .16, y) * clouds;
+  vec3 lit = mix(vec3(.10, .24, .29), vec3(1.15, .93, .70), pow(s, 7.));
+  lit *= .55 + .75 * smoothstep(.85, .5, cl);
+  c = mix(c, lit, cover * .8);
   c += vec3(1., .80, .52) * pow(s, 14.) * .20;
   c += vec3(1., .90, .72) * pow(s, 160.) * .75;
   c += vec3(1., .84, .55) * pow(s, 1100.) * 3.;
   c += vec3(1., .95, .86) * smoothstep(.99935, .9997, s) * 14.;
   return c;
 }
+
+vec3 sky(vec3 d){ return skyAt(d, 1.); }
 
 // ---- cáusticas
 float caustic(vec2 p){
@@ -86,6 +117,9 @@ vec3 above(vec3 ro, vec3 rd){
   vec3 n = normalAt(p.xz, max(.012, t * px * 1.6));
   n = normalize(mix(n, vec3(0., 1., 0.), .75 * min(1., sqrt(t * .009))));
 
+  vec2 rp = ripple(p.xz * 1.9);
+  n = normalize(n + vec3(rp.x, 0., rp.y) * .24 * exp(-t * .028));
+
   // a onda circular que segue o ponteiro
   vec2 q = p.xz - uPointer;
   float r = length(q);
@@ -94,7 +128,7 @@ vec3 above(vec3 ro, vec3 rd){
   float ndv = max(dot(n, -rd), 0.);
   float F = .02 + .98 * pow(1. - ndv, 5.);
   vec3 R = reflect(rd, n); R.y = abs(R.y);
-  vec3 refl = sky(R);
+  vec3 refl = skyAt(R, .25);
 
   float h = (p.y + AMP * .5) / AMP;
   float toSun = pow(max(dot(rd, normalize(vec3(SUN.x, 0., SUN.z))), 0.), 5.);
@@ -104,15 +138,15 @@ vec3 above(vec3 ro, vec3 rd){
   // brilho do sol na água, com faíscas
   float s = max(dot(R, SUN), 0.);
   c += vec3(1., .90, .72) * (pow(s, 700.) * 14. + pow(s, 110.) * .55);
-  vec2 g = p.xz * 9.;
-  vec2 rip = vec2(sin(g.x * 1.9 + sin(g.y * 1.3 + uTime * 2.3) * 2.), sin(g.y * 2.3 + sin(g.x * 1.7 - uTime * 2.7) * 2.))
-           + .8 * vec2(sin(g.y * 4.7 + g.x * 2.9 + uTime * 5.1), sin(g.x * 5.3 - g.y * 3.1 - uTime * 4.3));
-  vec3 n2 = normalize(n + vec3(rip.x, 0., rip.y) * .085);
+  vec2 fine = ripple(p.xz * 6.5);
+  vec3 n2 = normalize(n + vec3(fine.x, 0., fine.y) * .34);
   vec3 R2 = reflect(rd, n2); R2.y = abs(R2.y);
-  c += vec3(1., .95, .84) * pow(max(dot(R2, SUN), 0.), 900.) * 26. * exp(-t * .035);
+  c += vec3(1., .94, .82) * pow(max(dot(R2, SUN), 0.), 800.) * 30. * exp(-t * .03);
+  // luz atravessando a crista
+  c += vec3(.02, .30, .27) * smoothstep(.62, 1., h) * toSun * .5;
 
   float haze = 1. - exp(-t * .006);
-  return mix(c, sky(normalize(vec3(rd.x, .01, rd.z))), haze * .85);
+  return mix(c, skyAt(normalize(vec3(rd.x, .01, rd.z)), 0.), haze * .85);
 }
 
 vec3 below(vec3 ro, vec3 rd){
@@ -129,7 +163,8 @@ vec3 below(vec3 ro, vec3 rd){
     float t = (0. - ro.y) / rd.y;
     vec3 p = ro + rd * t;
     vec3 n = normalAt(p.xz, max(.03, t * .004));
-    n = normalize(mix(n, vec3(0., 1., 0.), .35));
+    vec2 rp = ripple(p.xz * 1.3);
+    n = normalize(mix(n, vec3(0., 1., 0.), .3) + vec3(rp.x, 0., rp.y) * .34 * exp(-t * .05));
     vec3 T = refract(rd, -n, 1.33);
     vec3 s = fog * .9;
     if (dot(T, T) > .01){
@@ -140,30 +175,6 @@ vec3 below(vec3 ro, vec3 rd){
     s += vec3(.45, .95, .90) * caustic(mod(p.xz * .9, 6.2831) - 250.) * .42;
     s = s / (1. + s * 1.6) * vec3(.62, .84, .84);
     c = mix(fog, s, exp(-max(t, 0.) * .13));
-  }
-
-  // disco de Secchi, com a corda
-  vec3 dc = vec3(uDiscX, uDisc, -4.6);
-  vec2 rel = rd.xz;
-  float a = dot(rel, rel), b = dot(ro.xz - dc.xz, rel);
-  float tr = -b / a;
-  vec3 rp = ro + rd * tr;
-  float rope = smoothstep(.014, .006, length(rp.xz - dc.xz)) * step(dc.y, rp.y) * smoothstep(.0, -.35, rp.y);
-  float mark = step(.88, fract(rp.y * 1.));
-  float seen = exp(-(tr * .10 + max(-rp.y - 1.5, 0.) * .20));
-  seen *= uSeen;
-  c = mix(c, mix(vec3(.75, .86, .84), vec3(1., .42, .12), mark), rope * seen);
-  float td = (dc.y - ro.y) / rd.y;
-  if (td > 0.){
-    vec3 p = ro + rd * td; vec2 q = p.xz - dc.xz; float r = length(q);
-    float m = smoothstep(.80, .785, r);
-    float quad = smoothstep(-.012, .012, q.x) * 2. - 1.;
-    quad *= smoothstep(-.012, .012, q.y) * 2. - 1.;
-    vec3 col = mix(vec3(.012), vec3(.92, .97, .95), quad * .5 + .5);
-    if (rd.y > 0.) col *= .25;
-    col *= .75 + caustic(mod(p.xz * 2.2, 6.2831) - 250.) * .9;
-    float vis = exp(-(td * .075 + max(-dc.y - 2.3, 0.) * .55));
-    c = mix(c, col, m * vis * uSeen);
   }
 
   // feixes de luz
@@ -215,7 +226,7 @@ void main(){
   gl_FragColor = vec4(c, 1.);
 }`
 
-export function createWater(canvas) {
+export function createWater(canvas, onReady) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' })
   if (!gl) return null
 
@@ -241,10 +252,23 @@ export function createWater(canvas) {
     gl.enableVertexAttribArray(loc)
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
     U = Object.fromEntries(
-      ['uRes', 'uTime', 'uPitch', 'uDisc', 'uDiscX', 'uSeen', 'uCam', 'uPointer'].map((n) => [n, gl.getUniformLocation(prog, n)]),
+      ['uRes', 'uTime', 'uPitch', 'uCam', 'uPointer'].map((n) => [n, gl.getUniformLocation(prog, n)]),
     )
+    // até a imagem chegar, a ondulação fina é plana
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 255]))
+    if (ripple.complete && ripple.naturalWidth) upload()
     return true
   }
+  const upload = () => {
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, ripple)
+    gl.generateMipmap(gl.TEXTURE_2D)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+    onReady?.()
+  }
+  const ripple = new Image()
+  ripple.onload = upload
+  ripple.src = ondulacao
   if (!setup()) return null
 
   // resolução interna: começa moderada e desce se o aparelho não acompanhar
@@ -272,9 +296,6 @@ export function createWater(canvas) {
       gl.uniform2f(U.uRes, canvas.width, canvas.height)
       gl.uniform1f(U.uTime, s.time)
       gl.uniform1f(U.uPitch, s.pitch)
-      gl.uniform1f(U.uDisc, s.disc)
-      gl.uniform1f(U.uDiscX, s.discX)
-      gl.uniform1f(U.uSeen, s.seen)
       gl.uniform3f(U.uCam, 0, s.y, 0)
       gl.uniform2f(U.uPointer, s.px, s.pz)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
